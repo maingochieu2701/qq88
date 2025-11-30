@@ -1,0 +1,4611 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>
+      Facebook Fake-Token Link Generator + Random Comment_ID (Traffic90) - PRO
+    </title>
+    <style>
+      :root {
+        --bg: #0f1724;
+        --card: #0b1220;
+        --accent: #06b6d4;
+        --muted: #94a3b8;
+        --glass: rgba(255, 255, 255, 0.03);
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        font-family: Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        background: linear-gradient(180deg, #071428 0%, #041026 100%);
+        color: #e6eef6;
+      }
+      .container {
+        max-width: 960px;
+        margin: 28px auto;
+        padding: 20px;
+        background: var(--card);
+        border-radius: 12px;
+        box-shadow: 0 6px 30px rgba(2, 6, 23, 0.6);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 12px;
+      }
+      textarea,
+      input,
+      select {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        background: var(--glass);
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        color: inherit;
+        font-size: 14px;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+      }
+      .row > * {
+        flex: 1;
+      }
+      button {
+        margin-top: 12px;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: none;
+        background: linear-gradient(90deg, var(--accent), #3b82f6);
+        color: #fff;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .small {
+        font-size: 13px;
+      }
+      .output {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .link-item {
+        background: rgba(255, 255, 255, 0.02);
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 0;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        flex: 0 0 auto;
+        min-width: 300px;
+        max-width: 100%;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+      }
+      .link-item:hover {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(6, 182, 212, 0.3);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+      .link-text {
+        flex: 1;
+        overflow: auto;
+        word-break: break-all;
+      }
+      .links-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .link-container {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.2s ease;
+        flex-wrap: wrap;
+        max-width: 100%;
+      }
+      .link-container:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(6, 182, 212, 0.4);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
+      .link-container a {
+        max-width: 500px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+        min-width: 200px;
+      }
+      @media (max-width: 768px) {
+        .link-container {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .link-container a {
+          max-width: 100%;
+          white-space: normal;
+          word-break: break-all;
+        }
+        .link-item {
+          min-width: 100%;
+        }
+      }
+      .actions {
+        display: flex;
+        gap: 6px;
+      }
+      .chip {
+        padding: 6px 8px;
+        border-radius: 6px;
+        background: rgba(255, 255, 255, 0.03);
+        font-size: 13px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 18px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .status-badge {
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .status-success {
+        background: rgba(34, 197, 94, 0.2);
+        color: #22c55e;
+      }
+      .status-error {
+        background: rgba(239, 68, 68, 0.2);
+        color: #ef4444;
+      }
+      .notification {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--card);
+        padding: 12px 16px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 1000;
+        display: none;
+        border-left: 4px solid var(--accent);
+        animation: slideIn 0.3s ease-out;
+      }
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      .notification.show {
+        display: block;
+      }
+      .button-group {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .button-group button {
+        margin-top: 0;
+      }
+      .button-group #randomCID {
+        background: #f43f5e;
+        color: #fff;
+      }
+      .button-group #clear {
+        background: #64748b;
+        color: #fff;
+      }
+      .button-group #copyAll,
+      .button-group #download {
+        background: #10b981;
+        color: #fff;
+      }
+      .stats {
+        margin-left: auto;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .search-box {
+        margin-top: 16px;
+        margin-bottom: 12px;
+      }
+      .search-box input {
+        margin-top: 0;
+      }
+      .progress-bar {
+        width: 100%;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+        overflow: hidden;
+        margin-top: 12px;
+        display: none;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), #3b82f6);
+        width: 0%;
+        transition: width 0.3s;
+      }
+      .stats-detail {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 8px;
+        font-size: 12px;
+      }
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .stat-value {
+        font-weight: 600;
+        color: var(--accent);
+      }
+      .link-item.hidden {
+        display: none;
+      }
+      .file-input-wrapper {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+      }
+      .file-input-wrapper[style*="width: auto"] {
+        width: auto;
+      }
+      .file-input-wrapper input[type="file"] {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+      .file-input-label {
+        display: block;
+        padding: 10px;
+        background: var(--glass);
+        border: 1px dashed rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      .file-input-label:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: var(--accent);
+      }
+      .export-buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .export-buttons button {
+        flex: 1;
+        min-width: 100px;
+      }
+      .collapsible {
+        cursor: pointer;
+        user-select: none;
+      }
+      .collapsible-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s;
+      }
+      .collapsible-content.expanded {
+        max-height: 1000px;
+      }
+      .sort-buttons {
+        display: flex;
+        gap: 6px;
+        margin-top: 12px;
+      }
+      .sort-buttons button {
+        padding: 6px 10px;
+        font-size: 12px;
+        margin-top: 0;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .drag-over {
+        border: 2px dashed var(--accent) !important;
+        background: rgba(6, 182, 212, 0.1) !important;
+      }
+      .checkbox-link {
+        margin-right: 8px;
+        cursor: pointer;
+      }
+      .bulk-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 8px;
+        display: none;
+      }
+      .bulk-actions.show {
+        display: flex;
+      }
+      .filter-buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .filter-buttons button {
+        padding: 6px 12px;
+        font-size: 12px;
+        margin-top: 0;
+      }
+      .history-panel {
+        position: fixed;
+        right: -400px;
+        top: 0;
+        width: 380px;
+        height: 100vh;
+        background: var(--card);
+        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+        transition: right 0.3s;
+        z-index: 1000;
+        overflow-y: auto;
+        padding: 20px;
+      }
+      .history-panel.open {
+        right: 0;
+      }
+      .history-item {
+        padding: 10px;
+        margin-bottom: 8px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .history-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .shortcuts-hint {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--card);
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        opacity: 0.7;
+        cursor: pointer;
+        z-index: 999;
+      }
+      .link-checkbox {
+        margin-right: 8px;
+        cursor: pointer;
+      }
+      .copy-cid-btn,
+      .delete-link-btn {
+        padding: 4px 10px;
+        font-size: 11px;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      .copy-cid-btn {
+        background: rgba(139, 92, 246, 0.2);
+        color: #a78bfa;
+      }
+      .copy-cid-btn:hover {
+        background: rgba(139, 92, 246, 0.3);
+        transform: translateY(-1px);
+      }
+      .delete-link-btn {
+        background: rgba(239, 68, 68, 0.2);
+        color: #f87171;
+      }
+      .delete-link-btn:hover {
+        background: rgba(239, 68, 68, 0.3);
+        transform: translateY(-1px);
+      }
+      .qr-code-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+      }
+      .qr-code-modal.show {
+        display: flex;
+      }
+      .qr-code-content {
+        background: var(--card);
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        max-width: 400px;
+      }
+      .qr-code-img {
+        margin: 20px 0;
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+      }
+      .template-item {
+        padding: 10px;
+        margin-bottom: 8px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 8px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .template-item:hover {
+        background: rgba(255, 255, 255, 0.05);
+      }
+      .theme-toggle {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 1000;
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 20px;
+        transition: all 0.3s;
+      }
+      .theme-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+      .advanced-search {
+        margin-top: 8px;
+        padding: 8px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 6px;
+        font-size: 11px;
+      }
+      .advanced-search-toggle {
+        color: var(--accent);
+        cursor: pointer;
+        text-decoration: underline;
+      }
+      .link-group {
+        margin-bottom: 16px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 8px;
+        border-left: 3px solid var(--accent);
+      }
+      .group-header {
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        margin-top: 16px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 8px;
+      }
+      .dashboard-card {
+        background: rgba(255, 255, 255, 0.03);
+        padding: 16px;
+        border-radius: 8px;
+        border-left: 3px solid var(--accent);
+      }
+      .dashboard-title {
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+      .dashboard-value {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .link-preview {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        background: var(--card);
+        padding: 12px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        max-width: 400px;
+        z-index: 999;
+        display: none;
+      }
+      .link-preview.show {
+        display: block;
+      }
+      .batch-controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 12px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 8px;
+      }
+      .batch-controls input {
+        width: 80px;
+        margin-top: 0;
+      }
+      .backup-restore {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .backup-restore button {
+        flex: 1;
+        margin-top: 0;
+        font-size: 12px;
+        padding: 8px 12px;
+      }
+      .pro-badge {
+        display: inline-block;
+        background: linear-gradient(90deg, #f59e0b, #ef4444);
+        color: #fff;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 700;
+        margin-left: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .command-palette {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px;
+        max-width: 90vw;
+        background: var(--card);
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        z-index: 3000;
+        display: none;
+        border: 2px solid var(--accent);
+      }
+      .command-palette.show {
+        display: block;
+      }
+      .command-input {
+        width: 100%;
+        padding: 16px;
+        font-size: 16px;
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: inherit;
+        outline: none;
+      }
+      .command-results {
+        max-height: 400px;
+        overflow-y: auto;
+      }
+      .command-item {
+        padding: 12px 16px;
+        cursor: pointer;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.2s;
+      }
+      .command-item:hover,
+      .command-item.selected {
+        background: rgba(6, 182, 212, 0.2);
+      }
+      .command-item .title {
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .command-item .desc {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .command-item .shortcut {
+        float: right;
+        font-size: 10px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.1);
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+      .analytics-chart {
+        height: 200px;
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 8px;
+        margin-top: 12px;
+        padding: 12px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-around;
+        gap: 4px;
+      }
+      .chart-bar {
+        flex: 1;
+        background: linear-gradient(to top, var(--accent), #3b82f6);
+        border-radius: 4px 4px 0 0;
+        min-height: 4px;
+        transition: all 0.3s;
+        cursor: pointer;
+        position: relative;
+      }
+      .chart-bar:hover {
+        opacity: 0.8;
+        transform: scaleY(1.1);
+      }
+      .chart-bar::after {
+        content: attr(data-value);
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 10px;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .chart-bar:hover::after {
+        opacity: 1;
+      }
+      .health-indicator {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        margin-right: 6px;
+      }
+      .health-good {
+        background: #22c55e;
+      }
+      .health-warning {
+        background: #f59e0b;
+      }
+      .health-bad {
+        background: #ef4444;
+      }
+      .advanced-filter-panel {
+        background: rgba(255, 255, 255, 0.02);
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 12px;
+        display: none;
+      }
+      .advanced-filter-panel.show {
+        display: block;
+      }
+      .filter-group {
+        margin-bottom: 12px;
+      }
+      .filter-group label {
+        display: block;
+        font-size: 12px;
+        margin-bottom: 4px;
+      }
+      .filter-group input,
+      .filter-group select {
+        width: 100%;
+        margin-top: 0;
+        font-size: 12px;
+      }
+      .auto-save-indicator {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--card);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 11px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        z-index: 998;
+      }
+      .auto-save-indicator.show {
+        opacity: 1;
+      }
+      .performance-monitor {
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        background: var(--card);
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 10px;
+        z-index: 997;
+        display: none;
+      }
+      .performance-monitor.show {
+        display: block;
+      }
+      .link-shortener {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: 8px;
+      }
+      .link-shortener button {
+        padding: 4px 8px;
+        font-size: 10px;
+        margin-top: 0;
+        background: #8b5cf6;
+        color: #fff;
+      }
+      @media (max-width: 768px) {
+        .container {
+          margin: 10px;
+          padding: 15px;
+        }
+        .row {
+          flex-direction: column;
+        }
+        .button-group {
+          flex-direction: column;
+        }
+        .button-group button {
+          width: 100%;
+        }
+        .stats {
+          margin-left: 0;
+          margin-top: 10px;
+        }
+        .export-buttons {
+          flex-direction: column;
+        }
+        .export-buttons button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>
+        Facebook Fake-Token Link Generator + Random Comment_ID (Traffic90)
+        <span class="pro-badge">PRO</span>
+      </h1>
+      <div class="muted">
+        Dán 1 link mỗi dòng. Công cụ sẽ tạo token + hỗ trợ Random Comment_ID
+        chuẩn Traffic90.
+      </div>
+
+      <label for="links"
+        >Links bài viết (mỗi dòng 1 link) -
+        <span style="font-size: 11px; color: var(--muted)"
+          >💡 Kéo thả file vào đây</span
+        ></label
+      >
+      <div style="display: flex; gap: 8px; align-items: center">
+        <textarea
+          id="links"
+          rows="4"
+          placeholder="https://www.facebook.com/... (link bài viết)"
+          style="flex: 1"
+          class="drop-zone"
+        ></textarea>
+        <div class="file-input-wrapper" style="width: auto; min-width: 120px">
+          <input type="file" id="importLinks" accept=".txt,.csv" />
+          <label
+            for="importLinks"
+            class="file-input-label"
+            style="padding: 8px 12px; font-size: 12px"
+          >
+            📁 Import
+          </label>
+        </div>
+      </div>
+
+      <label for="commentLinks" style="margin-top: 12px">
+        Links bình luận (mỗi dòng 1 link) -
+        <span class="muted" style="font-size: 12px"
+          >Để trống nếu không dùng</span
+        >
+      </label>
+      <div style="display: flex; gap: 8px; align-items: flex-start">
+        <textarea
+          id="commentLinks"
+          rows="4"
+          placeholder="https://www.facebook.com/...?comment_id=... (link bình luận có comment_id)"
+          style="flex: 1"
+        ></textarea>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <button
+            id="extractCommentIds"
+            style="
+              background: #06b6d4;
+              color: #fff;
+              padding: 8px 12px;
+              font-size: 12px;
+              white-space: nowrap;
+            "
+            title="Tự động lấy comment_id từ các link bình luận"
+          >
+            📋 Extract IDs
+          </button>
+          <div class="file-input-wrapper" style="width: auto; min-width: 120px">
+            <input type="file" id="importCommentLinks" accept=".txt,.csv" />
+            <label
+              for="importCommentLinks"
+              class="file-input-label"
+              style="padding: 8px 12px; font-size: 12px"
+            >
+              📁 Import
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="count">Số lượng tạo cho mỗi link</label>
+          <input id="count" type="number" min="1" max="100" value="1" />
+        </div>
+        <div>
+          <label for="length">Độ dài token (ký tự)</label>
+          <input id="length" type="number" min="6" max="256" value="130" />
+        </div>
+      </div>
+
+      <label for="mode">Chế độ ghép token</label>
+      <select id="mode">
+        <option value="post_segment">Ghép sau post_id</option>
+        <option value="append">Append vào cuối path</option>
+      </select>
+
+      <label for="commentIdMode">Chế độ xử lý Comment_ID</label>
+      <select id="commentIdMode">
+        <option value="auto">Tự động thêm Comment_ID mới (mặc định)</option>
+        <option value="keep">Giữ nguyên Comment_ID từ link gốc (nếu có)</option>
+        <option value="combine">
+          Kết hợp: Lấy Comment_ID từ link bình luận → thêm vào link bài viết
+        </option>
+        <option value="none">Không thêm Comment_ID</option>
+      </select>
+
+      <div class="button-group">
+        <button id="generate">Tạo link</button>
+        <button id="randomCID">Random Comment_ID (Traffic90)</button>
+        <button id="clear">Xóa</button>
+        <button id="validateLinks" style="background: #6366f1; color: #fff">
+          Validate Links
+        </button>
+        <button id="removeDuplicates" style="background: #ec4899; color: #fff">
+          Xóa trùng
+        </button>
+        <button id="showHistory" style="background: #8b5cf6; color: #fff">
+          📜 Lịch sử
+        </button>
+        <div class="stats" id="stats"></div>
+      </div>
+
+      <div class="progress-bar" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div id="statsDetail" class="stats-detail" style="display: none"></div>
+
+      <div id="dashboard" class="dashboard" style="display: none">
+        <div class="dashboard-card">
+          <div class="dashboard-title">📊 Tổng số link</div>
+          <div class="dashboard-value" id="dashboardTotal">0</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dashboard-title">✅ Hợp lệ</div>
+          <div
+            class="dashboard-value"
+            id="dashboardValid"
+            style="color: #22c55e"
+          >
+            0
+          </div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dashboard-title">⚠️ Không hợp lệ</div>
+          <div
+            class="dashboard-value"
+            id="dashboardInvalid"
+            style="color: #ef4444"
+          >
+            0
+          </div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dashboard-title">🔢 Comment_ID unique</div>
+          <div class="dashboard-value" id="dashboardUnique">0</div>
+        </div>
+        <div class="dashboard-card">
+          <div class="dashboard-title">📈 Tỷ lệ thành công</div>
+          <div
+            class="dashboard-value"
+            id="dashboardSuccess"
+            style="color: #10b981"
+          >
+            0%
+          </div>
+        </div>
+      </div>
+
+      <div class="search-box" id="searchBox" style="display: none">
+        <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm link..." />
+        <div class="advanced-search" id="advancedSearch" style="display: none">
+          <label style="font-size: 11px; color: var(--muted)"
+            >Tìm kiếm nâng cao (Regex):</label
+          >
+          <input
+            type="text"
+            id="regexSearch"
+            placeholder="Ví dụ: comment_id=\\d{17}"
+            style="margin-top: 4px; font-size: 12px"
+          />
+          <div style="margin-top: 4px; font-size: 10px; color: var(--muted)">
+            <span class="advanced-search-toggle" id="toggleRegex"
+              >Bật/Tắt Regex</span
+            >
+          </div>
+        </div>
+        <div style="margin-top: 4px; text-align: right">
+          <span class="advanced-search-toggle" id="toggleAdvancedSearch"
+            >Tìm kiếm nâng cao</span
+          >
+        </div>
+      </div>
+
+      <div class="filter-buttons" id="filterButtons" style="display: none">
+        <button id="filterAll" style="background: #6366f1; color: #fff">
+          Tất cả
+        </button>
+        <button id="filterValid" style="background: #22c55e; color: #fff">
+          ✓ Có Comment_ID hợp lệ
+        </button>
+        <button id="filterInvalid" style="background: #ef4444; color: #fff">
+          ⚠ Không hợp lệ
+        </button>
+        <button id="filterNoId" style="background: #f59e0b; color: #fff">
+          ❌ Thiếu ID
+        </button>
+      </div>
+
+      <div class="bulk-actions" id="bulkActions">
+        <button id="bulkSelectAll" style="background: #6366f1; color: #fff">
+          Chọn tất cả
+        </button>
+        <button id="bulkDeselectAll" style="background: #64748b; color: #fff">
+          Bỏ chọn
+        </button>
+        <button id="bulkDelete" style="background: #ef4444; color: #fff">
+          Xóa đã chọn
+        </button>
+        <button id="bulkCopy" style="background: #10b981; color: #fff">
+          Copy đã chọn
+        </button>
+        <span
+          id="bulkCount"
+          style="margin-left: auto; color: var(--muted); font-size: 12px"
+        ></span>
+      </div>
+
+      <div class="sort-buttons" id="sortButtons" style="display: none">
+        <button id="sortOriginal">Sắp xếp theo link gốc</button>
+        <button id="sortGenerated">Sắp xếp theo link đã tạo</button>
+        <button id="sortCommentId">Sắp xếp theo Comment_ID</button>
+      </div>
+
+      <div class="output" id="output"></div>
+
+      <!-- History Panel -->
+      <div class="history-panel" id="historyPanel">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+          "
+        >
+          <h2 style="margin: 0; font-size: 18px">📜 Lịch sử</h2>
+          <button
+            id="closeHistory"
+            style="
+              background: #ef4444;
+              color: #fff;
+              padding: 6px 12px;
+              font-size: 12px;
+              margin-top: 0;
+            "
+          >
+            Đóng
+          </button>
+        </div>
+        <button
+          id="clearHistory"
+          style="
+            width: 100%;
+            background: #64748b;
+            color: #fff;
+            margin-bottom: 12px;
+          "
+        >
+          Xóa lịch sử
+        </button>
+        <div id="historyList"></div>
+      </div>
+
+      <!-- Template Panel -->
+      <div class="history-panel" id="templatePanel" style="right: -400px">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+          "
+        >
+          <h2 style="margin: 0; font-size: 18px">💾 Templates</h2>
+          <button
+            id="closeTemplate"
+            style="
+              background: #ef4444;
+              color: #fff;
+              padding: 6px 12px;
+              font-size: 12px;
+              margin-top: 0;
+            "
+          >
+            Đóng
+          </button>
+        </div>
+        <button
+          id="clearTemplates"
+          style="
+            width: 100%;
+            background: #64748b;
+            color: #fff;
+            margin-bottom: 12px;
+          "
+        >
+          Xóa tất cả
+        </button>
+        <div id="templateList"></div>
+      </div>
+
+      <!-- Shortcuts Hint -->
+      <div
+        class="shortcuts-hint"
+        id="shortcutsHint"
+        title="Click để xem phím tắt"
+      >
+        ⌨️ Phím tắt
+      </div>
+
+      <!-- Theme Toggle -->
+      <div class="theme-toggle" id="themeToggle" title="Chuyển đổi theme">
+        🌓
+      </div>
+
+      <!-- QR Code Modal -->
+      <div class="qr-code-modal" id="qrCodeModal">
+        <div class="qr-code-content">
+          <h3>QR Code</h3>
+          <div class="qr-code-img" id="qrCodeImg"></div>
+          <button
+            id="closeQRCode"
+            style="
+              background: #ef4444;
+              color: #fff;
+              padding: 8px 16px;
+              border-radius: 6px;
+              border: none;
+              cursor: pointer;
+            "
+          >
+            Đóng
+          </button>
+        </div>
+      </div>
+
+      <div class="button-group" style="margin-top: 10px">
+        <button id="copyAll">Sao chép tất cả</button>
+        <button id="copyCommentIds" style="background: #8b5cf6; color: #fff">
+          Copy Comment_IDs
+        </button>
+        <button id="generateQR" style="background: #ec4899; color: #fff">
+          📱 QR Code
+        </button>
+        <button id="saveTemplate" style="background: #14b8a6; color: #fff">
+          💾 Lưu Template
+        </button>
+        <div class="export-buttons" style="flex: 1">
+          <button id="downloadCSV" style="background: #10b981; color: #fff">
+            CSV
+          </button>
+          <button id="downloadJSON" style="background: #10b981; color: #fff">
+            JSON
+          </button>
+          <button id="downloadTXT" style="background: #10b981; color: #fff">
+            TXT
+          </button>
+        </div>
+        <div style="margin-top: 12px; padding: 12px; background: rgba(239, 68, 68, 0.15); border-radius: 8px; border-left: 4px solid #ef4444;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 10px;">
+            <label style="font-size: 13px; color: #ef4444; font-weight: 700; display: block;">
+              ⚠️ CẢNH BÁO: qq88.traffic90.com & traffic90.com DỄ BỊ BAN!
+            </label>
+            <label style="font-size: 11px; color: #f59e0b; background: rgba(245, 158, 11, 0.2); padding: 4px 8px; border-radius: 4px; cursor: pointer;">
+              <input type="checkbox" id="safeMode" style="margin-right: 4px;" />
+              🛡️ Safe Mode
+            </label>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px;">
+            <div>
+              <label style="font-size: 11px; color: var(--muted);">Delay (giây):</label>
+              <input
+                type="number"
+                id="tabDelay"
+                placeholder="12-20"
+                min="5"
+                max="60"
+                value="12"
+                style="width: 80px; margin-top: 4px; font-size: 12px;"
+              />
+            </div>
+            <div>
+              <label style="font-size: 11px; color: var(--muted);">Random delay:</label>
+              <input
+                type="checkbox"
+                id="randomDelay"
+                checked
+                style="margin-top: 4px;"
+              />
+            </div>
+            <div>
+              <label style="font-size: 11px; color: var(--muted);">Giới hạn/lần:</label>
+              <input
+                type="number"
+                id="maxLinksPerCheck"
+                placeholder="5"
+                min="1"
+                max="20"
+                value="5"
+                style="width: 80px; margin-top: 4px; font-size: 12px;"
+              />
+            </div>
+            <div>
+              <label style="font-size: 11px; color: var(--muted);">Pause giữa batch (phút):</label>
+              <input
+                type="number"
+                id="batchPause"
+                placeholder="2"
+                min="0"
+                max="30"
+                value="2"
+                style="width: 80px; margin-top: 4px; font-size: 12px;"
+              />
+            </div>
+            <div>
+              <label style="font-size: 11px; color: var(--muted);">Giới hạn/session:</label>
+              <input
+                type="number"
+                id="maxLinksPerSession"
+                placeholder="20"
+                min="1"
+                max="100"
+                value="20"
+                style="width: 80px; margin-top: 4px; font-size: 12px;"
+              />
+            </div>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px;">
+            <label style="font-size: 11px; color: var(--muted); cursor: pointer;">
+              <input type="checkbox" id="checkOneByOne" style="margin-right: 4px;" />
+              ✅ Check từng link một (an toàn nhất)
+            </label>
+            <label style="font-size: 11px; color: var(--muted); cursor: pointer;">
+              <input type="checkbox" id="exportForManual" style="margin-right: 4px;" />
+              📋 Export link để check thủ công
+            </label>
+            <label style="font-size: 11px; color: var(--muted); cursor: pointer;">
+              <input type="checkbox" id="autoCloseTabs" style="margin-right: 4px;" />
+              🔒 Đóng tab tự động
+            </label>
+            <label style="font-size: 11px; color: var(--muted); cursor: pointer;">
+              <input type="checkbox" id="humanLike" style="margin-right: 4px;" checked />
+              🎭 Human-like behavior
+            </label>
+          </div>
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px;">
+            <div>
+              <label style="font-size: 11px; color: var(--muted);">Warm-up delay (giây):</label>
+              <input
+                type="number"
+                id="warmupDelay"
+                placeholder="5-15"
+                min="0"
+                max="60"
+                value="10"
+                style="width: 80px; margin-top: 4px; font-size: 12px;"
+              />
+            </div>
+            <div>
+              <label style="font-size: 11px; color: var(--muted);">Đóng tab sau (giây):</label>
+              <input
+                type="number"
+                id="autoCloseDelay"
+                placeholder="30"
+                min="10"
+                max="300"
+                value="30"
+                style="width: 80px; margin-top: 4px; font-size: 12px;"
+              />
+            </div>
+            <div>
+              <label style="font-size: 11px; color: var(--muted);">Giới hạn/ngày:</label>
+              <input
+                type="number"
+                id="maxLinksPerDay"
+                placeholder="50"
+                min="1"
+                max="500"
+                value="50"
+                style="width: 80px; margin-top: 4px; font-size: 12px;"
+              />
+            </div>
+            <div>
+              <label style="font-size: 11px; color: var(--muted);">Batch jitter (phút):</label>
+              <input
+                type="number"
+                id="batchJitter"
+                placeholder="1-3"
+                min="0"
+                max="10"
+                value="2"
+                style="width: 80px; margin-top: 4px; font-size: 12px;"
+              />
+            </div>
+          </div>
+          <div style="font-size: 11px; color: #f59e0b; margin-top: 8px; padding: 8px; background: rgba(245, 158, 11, 0.1); border-radius: 4px;">
+            💡 <strong>KHUYẾN NGHỊ:</strong> Delay 12-20s, Safe Mode ON, Giới hạn ≤5 link/lần, Check từng link một, Pause 2-5 phút giữa các batch, Human-like ON, Warm-up 10s
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; margin-top: 8px;">
+          <button id="openTraffic90" style="background: #f59e0b; color: #fff; flex: 1;">
+            Mở trên qq88.traffic90.com
+          </button>
+          <button id="resetSession" style="background: #64748b; color: #fff; padding: 10px 14px;">
+            🔄 Reset Session
+          </button>
+          <button id="resetDaily" style="background: #8b5cf6; color: #fff; padding: 10px 14px;">
+            📅 Reset Daily
+          </button>
+        </div>
+      </div>
+
+      <div class="batch-controls" id="batchControls" style="display: none">
+        <label style="font-size: 12px; margin: 0">Batch processing:</label>
+        <input
+          type="number"
+          id="batchSize"
+          placeholder="Số link/batch"
+          min="1"
+          max="50"
+          value="10"
+          style="width: 100px; margin-top: 0"
+        />
+        <input
+          type="number"
+          id="batchDelay"
+          placeholder="Delay (ms)"
+          min="0"
+          max="10000"
+          value="1000"
+          style="width: 100px; margin-top: 0"
+        />
+        <button
+          id="startBatch"
+          style="
+            background: #10b981;
+            color: #fff;
+            margin-top: 0;
+            padding: 8px 12px;
+          "
+        >
+          Bắt đầu
+        </button>
+        <button
+          id="stopBatch"
+          style="
+            background: #ef4444;
+            color: #fff;
+            margin-top: 0;
+            padding: 8px 12px;
+            display: none;
+          "
+        >
+          Dừng
+        </button>
+      </div>
+
+      <div class="backup-restore">
+        <button id="backupData" style="background: #6366f1; color: #fff">
+          💾 Backup Data
+        </button>
+        <button id="restoreData" style="background: #8b5cf6; color: #fff">
+          📥 Restore Data
+        </button>
+        <button
+          id="openCommandPalette"
+          style="background: #f59e0b; color: #fff"
+        >
+          ⌘ Command Palette
+        </button>
+        <button
+          id="toggleAdvancedFilter"
+          style="background: #ec4899; color: #fff"
+        >
+          🔍 Advanced Filter
+        </button>
+        <button
+          id="togglePerformanceMonitor"
+          style="background: #14b8a6; color: #fff"
+        >
+          ⚡ Performance
+        </button>
+        <input
+          type="file"
+          id="restoreFile"
+          accept=".json"
+          style="display: none"
+        />
+      </div>
+
+      <!-- Command Palette -->
+      <div class="command-palette" id="commandPalette">
+        <input
+          type="text"
+          class="command-input"
+          id="commandInput"
+          placeholder="Nhập lệnh hoặc tìm kiếm... (Esc để đóng)"
+        />
+        <div class="command-results" id="commandResults"></div>
+      </div>
+
+      <!-- Advanced Filter Panel -->
+      <div class="advanced-filter-panel" id="advancedFilterPanel">
+        <div class="filter-group">
+          <label>Lọc theo Comment_ID:</label>
+          <input
+            type="text"
+            id="filterCommentId"
+            placeholder="Nhập Comment_ID hoặc regex"
+          />
+        </div>
+        <div class="filter-group">
+          <label>Lọc theo Domain:</label>
+          <select id="filterDomain">
+            <option value="">Tất cả</option>
+            <option value="facebook.com">facebook.com</option>
+            <option value="fb.com">fb.com</option>
+            <option value="m.facebook.com">m.facebook.com</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label>Lọc theo độ dài token:</label>
+          <div style="display: flex; gap: 8px">
+            <input
+              type="number"
+              id="filterTokenMin"
+              placeholder="Min"
+              style="flex: 1"
+            />
+            <input
+              type="number"
+              id="filterTokenMax"
+              placeholder="Max"
+              style="flex: 1"
+            />
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Lọc theo ngày tạo:</label>
+          <input type="date" id="filterDate" />
+        </div>
+        <button
+          id="applyAdvancedFilter"
+          style="width: 100%; background: #10b981; color: #fff; margin-top: 8px"
+        >
+          Áp dụng bộ lọc
+        </button>
+        <button
+          id="clearAdvancedFilter"
+          style="width: 100%; background: #64748b; color: #fff; margin-top: 4px"
+        >
+          Xóa bộ lọc
+        </button>
+      </div>
+
+      <!-- Performance Monitor -->
+      <div class="performance-monitor" id="performanceMonitor">
+        <div>⚡ Performance Monitor</div>
+        <div
+          id="perfStats"
+          style="margin-top: 4px; font-size: 9px; color: var(--muted)"
+        ></div>
+      </div>
+
+      <!-- Auto-save Indicator -->
+      <div class="auto-save-indicator" id="autoSaveIndicator">
+        💾 Auto-saved
+      </div>
+
+      <div class="link-preview" id="linkPreview">
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+          "
+        >
+          <strong>Link Preview</strong>
+          <button
+            id="closePreview"
+            style="
+              background: #ef4444;
+              color: #fff;
+              padding: 4px 8px;
+              font-size: 11px;
+              border: none;
+              border-radius: 4px;
+              cursor: pointer;
+            "
+          >
+            ✕
+          </button>
+        </div>
+        <div
+          id="previewContent"
+          style="font-size: 11px; word-break: break-all; color: var(--muted)"
+        ></div>
+      </div>
+      <div
+        style="
+          margin-top: 10px;
+          padding: 10px;
+          background: rgba(239, 68, 68, 0.1);
+          border-radius: 6px;
+          border-left: 3px solid #ef4444;
+          font-size: 12px;
+        "
+      >
+        <strong>⚠️ CẢNH BÁO NGHIÊM TRỌNG:</strong> qq88.traffic90.com & traffic90.com <strong>RẤT DỄ BỊ BAN</strong>!<br />
+        <strong>🛡️ KHUYẾN NGHỊ AN TOÀN:</strong><br />
+        ✅ <strong>Bật Safe Mode</strong> (delay 15-30 giây)<br />
+        ✅ Delay: 12-20 giây (bật Random delay ±50%)<br />
+        ✅ Giới hạn: ≤5 link/lần (mặc định)<br />
+        ✅ <strong>Check từng link một</strong> (an toàn nhất)<br />
+        ✅ Pause 2-5 phút giữa các batch<br />
+        ✅ Giới hạn 20 link/session (tự động reset sau 1 giờ)<br />
+        ✅ Dùng Comment_ID thật từ Facebook (chế độ "Kết hợp")<br />
+        ✅ Đa dạng hóa các post, không dùng cùng 1 post quá nhiều lần<br />
+        ✅ Export link để check thủ công (khuyến nghị cao nhất)
+      </div>
+
+      <footer>
+        Random Comment_ID chuẩn Traffic90: mỗi ID 17 số, không trùng.
+        <br />
+        <strong>Lưu ý quan trọng:</strong>
+        <ul style="margin: 8px 0; padding-left: 20px">
+          <li>
+            <strong>Chế độ "Tự động":</strong> Tự động thêm Comment_ID mới (17
+            số random) cho mọi link.
+            <span style="color: #ef4444; font-weight: 600"
+              >⚠️ CẢNH BÁO: Comment_ID random KHÔNG phải comment thật trên Facebook!<br />
+              ❌ Facebook có thể phát hiện và BAN tài khoản!<br />
+              ❌ Traffic90 có thể báo lỗi "Không tìm thấy link trong comment"!<br />
+              ✅ KHUYẾN NGHỊ: Dùng chế độ "Kết hợp" với link bình luận thật từ Facebook!</span
+            >
+          </li>
+          <li>
+            <strong>Chế độ "Giữ nguyên":</strong> Giữ nguyên Comment_ID từ link
+            gốc.
+            <span style="color: #22c55e"
+              >✅ KHUYẾN NGHỊ: Dùng chế độ này với link Facebook có comment_id
+              thực tế để tránh lỗi Traffic90.</span
+            >
+          </li>
+          <li>
+            <strong>Chế độ "Kết hợp":</strong>
+            <span style="color: #06b6d4"
+              >🆕 Lấy Comment_ID từ link bình luận → thêm vào link bài
+              viết.</span
+            >
+            Cho phép kết hợp link bài viết với comment_id từ link bình luận
+            khác.
+          </li>
+          <li>
+            <strong>Chế độ "Không thêm":</strong> Không thêm Comment_ID (dùng
+            khi không cần comment_id)
+          </li>
+        </ul>
+        <div
+          style="
+            background: rgba(6, 182, 212, 0.1);
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 8px;
+            border-left: 3px solid #06b6d4;
+          "
+        >
+          <strong>🆕 Chế độ "Kết hợp" - Cách sử dụng:</strong><br />
+          1. Nhập link bài viết vào ô "Links bài viết"<br />
+          2. Nhập link bình luận (có comment_id) vào ô "Links bình luận"<br />
+          3. Chọn chế độ <strong>"Kết hợp"</strong><br />
+          4. Tool sẽ tự động lấy comment_id từ link bình luận và thêm vào link
+          bài viết<br />
+          <strong>Ví dụ:</strong> Link bài viết:
+          <code style="font-size: 11px"
+            >https://www.facebook.com/123/posts/456</code
+          ><br />
+          Link bình luận:
+          <code style="font-size: 11px"
+            >https://www.facebook.com/...?comment_id=78901234567890123</code
+          ><br />
+          → Kết quả:
+          <code style="font-size: 11px"
+            >https://www.facebook.com/123/posts/456_token?comment_id=78901234567890123</code
+          >
+        </div>
+        <div
+          style="
+            background: rgba(239, 68, 68, 0.1);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 8px;
+            border-left: 3px solid #ef4444;
+          "
+        >
+          <strong
+            >🔴 QUAN TRỌNG - Giải pháp khi bị lỗi "Không tìm thấy link trong
+            comment":</strong
+          ><br /><br />
+          <strong>Nguyên nhân:</strong> Traffic90 chỉ chấp nhận link có
+          comment_id thực tế tồn tại trên Facebook.<br /><br />
+          <strong>Cách khắc phục:</strong><br />
+          1. <strong>BẮT BUỘC:</strong> Dùng link bình luận có comment_id thực
+          tế từ Facebook<br />
+          2. <strong>Cách lấy link bình luận:</strong><br />
+          - Vào Facebook, tìm một comment thật trên bài viết bất kỳ<br />
+          - Click vào thời gian của comment (ví dụ: "2 giờ trước")<br />
+          - Copy link từ thanh địa chỉ (link sẽ có dạng:
+          <code style="font-size: 11px">...?comment_id=12345678901234567</code
+          >)<br />
+          3. <strong>Chọn chế độ "Kết hợp":</strong><br />
+          - Nhập link bài viết vào ô "Links bài viết"<br />
+          - Nhập link bình luận (có comment_id thực tế) vào ô "Links bình
+          luận"<br />
+          - Click "Tạo link"<br /><br />
+          <strong>⚠️ LƯU Ý:</strong> Comment_id random hoặc không tồn tại trên
+          Facebook sẽ BỊ LỖI!
+        </div>
+      </footer>
+    </div>
+
+    <div class="notification" id="notification">
+      <div id="notificationContent"></div>
+    </div>
+
+    <script>
+      // Hàm hiển thị thông báo
+      function showNotification(message, type = "success") {
+        const notification = document.getElementById("notification");
+        const content = document.getElementById("notificationContent");
+        content.textContent = message;
+        notification.style.borderLeftColor =
+          type === "success" ? "#22c55e" : "#ef4444";
+        notification.classList.add("show");
+        setTimeout(() => {
+          notification.classList.remove("show");
+        }, 3000);
+      }
+
+      /* ========== TOKEN PART ========== */
+      function urlSafeBase64FromBytes(bytes) {
+        let binary = "";
+        const len = bytes.length;
+        for (let i = 0; i < len; i++) binary += String.fromCharCode(bytes[i]);
+        const b64 = btoa(binary);
+        return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function makeToken(length) {
+        const bytesNeeded = Math.ceil((length * 3) / 4);
+        const rand = new Uint8Array(bytesNeeded);
+        crypto.getRandomValues(rand);
+        return urlSafeBase64FromBytes(rand).slice(0, length);
+      }
+
+      function parseFacebookPathParts(u) {
+        return u.pathname.split("/").filter(Boolean);
+      }
+
+      function findPostSegmentIndex(parts) {
+        for (let i = 0; i < parts.length; i++) {
+          const p = parts[i];
+          if (
+            [
+              "posts",
+              "post",
+              "videos",
+              "video",
+              "reel",
+              "reels",
+              "watch",
+            ].includes(p)
+          ) {
+            if (i + 1 < parts.length) return i + 1;
+          }
+        }
+        for (let i = parts.length - 1; i >= 0; i--) {
+          if (/^\d+$/.test(parts[i]) || /^\d+_.+/.test(parts[i])) return i;
+        }
+        return parts.length - 1;
+      }
+
+      function buildLongPath(parts, index, token) {
+        const newParts = parts.slice();
+        newParts[index] = newParts[index] + "_" + token;
+        return "/" + newParts.join("/");
+      }
+
+      function createLongLink(original, token, mode) {
+        try {
+          const u = new URL(original);
+
+          // Lưu lại TẤT CẢ query parameters trước khi thay đổi pathname
+          // Đặc biệt quan trọng: giữ nguyên comment_id để Traffic90 có thể tìm thấy link
+          const allQueryParams = new Map();
+          u.searchParams.forEach((value, key) => {
+            allQueryParams.set(key, value);
+          });
+
+          // Lưu lại comment_id riêng để đảm bảo không bị mất
+          const savedCommentId = u.searchParams.get("comment_id");
+
+          const parts = parseFacebookPathParts(u);
+
+          if (parts.length === 0) {
+            // Nếu không có path, thêm token vào cuối URL
+            u.pathname = "/" + token;
+          } else if (mode === "append") {
+            const newPath = "/" + parts.join("/") + "_" + token;
+            u.pathname = newPath;
+          } else {
+            const idx = findPostSegmentIndex(parts);
+            if (idx >= 0 && idx < parts.length) {
+              u.pathname = buildLongPath(parts, idx, token);
+            } else {
+              // Fallback: append vào cuối
+              u.pathname = "/" + parts.join("/") + "_" + token;
+            }
+          }
+
+          // Khôi phục lại TẤT CẢ query parameters (bao gồm comment_id)
+          // Xóa tất cả params hiện tại và thêm lại từ Map
+          u.search = ""; // Xóa search params
+          allQueryParams.forEach((value, key) => {
+            u.searchParams.set(key, value);
+          });
+
+          // Đảm bảo comment_id không bị mất (double check)
+          if (savedCommentId && !u.searchParams.has("comment_id")) {
+            u.searchParams.set("comment_id", savedCommentId);
+          }
+
+          // Đảm bảo link vẫn là link Facebook hợp lệ
+          const finalUrl = u.toString();
+          if (
+            !finalUrl.includes("facebook.com") &&
+            !finalUrl.includes("fb.com")
+          ) {
+            // Nếu không còn là link Facebook, trả về link gốc với comment_id
+            return original;
+          }
+
+          return finalUrl;
+        } catch (e) {
+          // Nếu có lỗi, trả về link gốc (sẽ được thêm comment_id sau)
+          return original;
+        }
+      }
+
+      /* ===========================================================
+          ★★★ Random Comment_ID (Chuẩn Traffic90) ★★★
+       =========================================================== */
+      // Set để lưu trữ các comment ID đã được tạo (toàn cục)
+      window._usedCommentIDs = new Set();
+
+      function generateRandomCommentID(usedIDs = null) {
+        const usedSet = usedIDs || window._usedCommentIDs;
+        let id = "";
+        let attempts = 0;
+        const maxAttempts = 1000; // Giới hạn số lần thử để tránh vòng lặp vô hạn
+
+        do {
+          // Tạo comment_id với format giống Facebook hơn
+          // Facebook comment_id thường bắt đầu bằng số lớn (timestamp-based)
+          // Kết hợp timestamp và random để trông thực tế hơn
+          const timestamp = Date.now();
+          const randomPart = Math.floor(Math.random() * 1000000000); // 9 số random
+          
+          // Tạo ID 17 số: 8 số đầu từ timestamp (đã scale), 9 số sau random
+          const timePart = (timestamp % 100000000).toString().padStart(8, '0');
+          const randPart = randomPart.toString().padStart(9, '0');
+          id = timePart + randPart;
+          
+          // Đảm bảo đúng 17 số
+          if (id.length > 17) {
+            id = id.slice(0, 17);
+          } else if (id.length < 17) {
+            // Nếu thiếu, thêm số random
+            const extra = Math.floor(Math.random() * Math.pow(10, 17 - id.length));
+            id = id + extra.toString().padStart(17 - id.length, '0');
+          }
+          
+          attempts++;
+          if (attempts >= maxAttempts) {
+            // Nếu đã thử quá nhiều lần, dùng timestamp + random hoàn toàn
+            const fallbackTime = Date.now().toString().slice(-8);
+            const fallbackRand = Math.floor(Math.random() * 1000000000).toString().padStart(9, '0');
+            id = fallbackTime + fallbackRand;
+            break;
+          }
+        } while (usedSet.has(id));
+
+        usedSet.add(id);
+        return id;
+      }
+
+      function randomizeCommentID(link, usedIDs = null) {
+        try {
+          const url = new URL(link);
+          const newCID = generateRandomCommentID(usedIDs);
+          url.searchParams.set("comment_id", newCID);
+          return url.toString();
+        } catch (e) {
+          return link;
+        }
+      }
+
+      /* ========== UI ACTIONS ========== */
+      const linksEl = document.getElementById("links");
+      const commentLinksEl = document.getElementById("commentLinks");
+      const countEl = document.getElementById("count");
+      const lenEl = document.getElementById("length");
+      const outEl = document.getElementById("output");
+      const generateBtn = document.getElementById("generate");
+      const clearBtn = document.getElementById("clear");
+      const statsEl = document.getElementById("stats");
+      const copyAllBtn = document.getElementById("copyAll");
+      const downloadBtn = document.getElementById("download");
+      const modeEl = document.getElementById("mode");
+      const commentIdModeEl = document.getElementById("commentIdMode");
+      const progressBar = document.getElementById("progressBar");
+      const progressFill = document.getElementById("progressFill");
+      const statsDetail = document.getElementById("statsDetail");
+      const searchBox = document.getElementById("searchBox");
+      const searchInput = document.getElementById("searchInput");
+      const sortButtons = document.getElementById("sortButtons");
+      const validateLinksBtn = document.getElementById("validateLinks");
+      const importLinksBtn = document.getElementById("importLinks");
+      const importCommentLinksBtn =
+        document.getElementById("importCommentLinks");
+      const copyCommentIdsBtn = document.getElementById("copyCommentIds");
+      const downloadCSVBtn = document.getElementById("downloadCSV");
+      const downloadJSONBtn = document.getElementById("downloadJSON");
+      const downloadTXTBtn = document.getElementById("downloadTXT");
+      const removeDuplicatesBtn = document.getElementById("removeDuplicates");
+      const showHistoryBtn = document.getElementById("showHistory");
+      const historyPanel = document.getElementById("historyPanel");
+      const closeHistoryBtn = document.getElementById("closeHistory");
+      const clearHistoryBtn = document.getElementById("clearHistory");
+      const historyList = document.getElementById("historyList");
+      const shortcutsHint = document.getElementById("shortcutsHint");
+      const bulkActions = document.getElementById("bulkActions");
+      const filterButtons = document.getElementById("filterButtons");
+      const themeToggle = document.getElementById("themeToggle");
+      const generateQRBtn = document.getElementById("generateQR");
+      const qrCodeModal = document.getElementById("qrCodeModal");
+      const qrCodeImg = document.getElementById("qrCodeImg");
+      const closeQRCodeBtn = document.getElementById("closeQRCode");
+      const saveTemplateBtn = document.getElementById("saveTemplate");
+      const templatePanel = document.getElementById("templatePanel");
+      const closeTemplateBtn = document.getElementById("closeTemplate");
+      const clearTemplatesBtn = document.getElementById("clearTemplates");
+      const templateList = document.getElementById("templateList");
+      const toggleAdvancedSearch = document.getElementById(
+        "toggleAdvancedSearch"
+      );
+      const advancedSearch = document.getElementById("advancedSearch");
+      const regexSearch = document.getElementById("regexSearch");
+      const toggleRegex = document.getElementById("toggleRegex");
+      const dashboard = document.getElementById("dashboard");
+      const batchControls = document.getElementById("batchControls");
+      const startBatchBtn = document.getElementById("startBatch");
+      const stopBatchBtn = document.getElementById("stopBatch");
+      const batchSizeInput = document.getElementById("batchSize");
+      const batchDelayInput = document.getElementById("batchDelay");
+      const backupDataBtn = document.getElementById("backupData");
+      const restoreDataBtn = document.getElementById("restoreData");
+      const restoreFileInput = document.getElementById("restoreFile");
+      const linkPreview = document.getElementById("linkPreview");
+      const previewContent = document.getElementById("previewContent");
+      const closePreviewBtn = document.getElementById("closePreview");
+      const commandPalette = document.getElementById("commandPalette");
+      const commandInput = document.getElementById("commandInput");
+      const commandResults = document.getElementById("commandResults");
+      const openCommandPaletteBtn =
+        document.getElementById("openCommandPalette");
+      const toggleAdvancedFilterBtn = document.getElementById(
+        "toggleAdvancedFilter"
+      );
+      const advancedFilterPanel = document.getElementById(
+        "advancedFilterPanel"
+      );
+      const togglePerformanceMonitorBtn = document.getElementById(
+        "togglePerformanceMonitor"
+      );
+      const performanceMonitor = document.getElementById("performanceMonitor");
+      const perfStats = document.getElementById("perfStats");
+      const autoSaveIndicator = document.getElementById("autoSaveIndicator");
+
+      let useRegex = false;
+      let batchProcessing = false;
+      let batchTimeout = null;
+      let selectedCommandIndex = 0;
+      let autoSaveTimer = null;
+
+      // Lưu và tải cấu hình
+      function saveSettings() {
+        const settings = {
+          count: countEl.value,
+          length: lenEl.value,
+          mode: modeEl.value,
+          commentIdMode: commentIdModeEl.value,
+        };
+        localStorage.setItem("fbLinkGenSettings", JSON.stringify(settings));
+      }
+
+      function loadSettings() {
+        const saved = localStorage.getItem("fbLinkGenSettings");
+        if (saved) {
+          try {
+            const settings = JSON.parse(saved);
+            if (settings.count) countEl.value = settings.count;
+            if (settings.length) lenEl.value = settings.length;
+            if (settings.mode) modeEl.value = settings.mode;
+            if (settings.commentIdMode)
+              commentIdModeEl.value = settings.commentIdMode;
+          } catch (e) {}
+        }
+      }
+
+      // Load settings khi trang tải
+      loadSettings();
+
+      // Lưu settings khi thay đổi
+      [countEl, lenEl, modeEl, commentIdModeEl].forEach((el) => {
+        el.addEventListener("change", saveSettings);
+      });
+
+      // Import từ file
+      function handleFileImport(file, targetTextarea) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const content = e.target.result;
+          const lines = content.split(/\r?\n/).filter((l) => l.trim());
+          const currentValue = targetTextarea.value.trim();
+          const newValue = currentValue
+            ? currentValue + "\n" + lines.join("\n")
+            : lines.join("\n");
+          targetTextarea.value = newValue;
+          showNotification(`✅ Đã import ${lines.length} link từ file!`);
+        };
+        reader.readAsText(file);
+      }
+
+      // Drag & Drop
+      const dropZones = document.querySelectorAll(".drop-zone");
+      dropZones.forEach((zone) => {
+        zone.addEventListener("dragover", (e) => {
+          e.preventDefault();
+          zone.classList.add("drag-over");
+        });
+        zone.addEventListener("dragleave", () => {
+          zone.classList.remove("drag-over");
+        });
+        zone.addEventListener("drop", (e) => {
+          e.preventDefault();
+          zone.classList.remove("drag-over");
+          const files = e.dataTransfer.files;
+          if (files.length > 0) {
+            handleFileImport(files[0], zone);
+          }
+        });
+      });
+
+      importLinksBtn.addEventListener("change", (e) => {
+        if (e.target.files[0]) {
+          handleFileImport(e.target.files[0], linksEl);
+          e.target.value = ""; // Reset input
+        }
+      });
+
+      importCommentLinksBtn.addEventListener("change", (e) => {
+        if (e.target.files[0]) {
+          handleFileImport(e.target.files[0], commentLinksEl);
+          e.target.value = ""; // Reset input
+        }
+      });
+
+      // Extract Comment IDs từ links
+      const extractCommentIdsBtn = document.getElementById("extractCommentIds");
+      if (extractCommentIdsBtn) {
+        extractCommentIdsBtn.addEventListener("click", () => {
+          const raw = commentLinksEl.value.trim();
+          if (!raw) {
+            showNotification("❌ Vui lòng nhập link bình luận trước.", "error");
+            return;
+          }
+
+          const lines = raw
+            .split(/\r?\n/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+          
+          const extractedIds = [];
+          const invalidLinks = [];
+
+          lines.forEach((link) => {
+            try {
+              const url = new URL(link);
+              const commentId = url.searchParams.get("comment_id");
+              if (commentId) {
+                if (/^\d{17}$/.test(commentId)) {
+                  extractedIds.push(commentId);
+                } else {
+                  invalidLinks.push(`${link} (ID không đúng format: ${commentId})`);
+                }
+              } else {
+                invalidLinks.push(`${link} (Không có comment_id)`);
+              }
+            } catch (e) {
+              invalidLinks.push(`${link} (Link không hợp lệ)`);
+            }
+          });
+
+          if (extractedIds.length === 0) {
+            showNotification(
+              `❌ Không tìm thấy comment_id hợp lệ nào!\n\n${invalidLinks.slice(0, 3).join("\n")}${invalidLinks.length > 3 ? `\n... và ${invalidLinks.length - 3} link khác` : ""}`,
+              "error"
+            );
+            return;
+          }
+
+          // Hiển thị kết quả
+          let message = `✅ Đã tìm thấy ${extractedIds.length} comment_id hợp lệ:\n\n${extractedIds.slice(0, 10).join("\n")}${extractedIds.length > 10 ? `\n... và ${extractedIds.length - 10} ID khác` : ""}`;
+          
+          if (invalidLinks.length > 0) {
+            message += `\n\n⚠️ ${invalidLinks.length} link không hợp lệ:\n${invalidLinks.slice(0, 3).join("\n")}${invalidLinks.length > 3 ? `\n... và ${invalidLinks.length - 3} link khác` : ""}`;
+          }
+
+          // Copy IDs vào clipboard
+          const idsText = extractedIds.join("\n");
+          navigator.clipboard.writeText(idsText).then(() => {
+            showNotification(message + `\n\n📋 Đã copy ${extractedIds.length} comment_id vào clipboard!`, "success");
+          }).catch(() => {
+            showNotification(message, "success");
+          });
+        });
+      }
+
+      // Validate links
+      validateLinksBtn.addEventListener("click", () => {
+        const raw = linksEl.value.trim();
+        if (!raw) {
+          showNotification("❌ Vui lòng nhập link để validate.", "error");
+          return;
+        }
+
+        const lines = raw
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const results = {
+          total: lines.length,
+          valid: 0,
+          invalid: 0,
+          invalidLinks: [],
+        };
+
+        lines.forEach((link) => {
+          try {
+            const url = new URL(link);
+            const isFacebook =
+              url.hostname.includes("facebook.com") ||
+              url.hostname.includes("fb.com");
+            if (isFacebook) {
+              results.valid++;
+            } else {
+              results.invalid++;
+              results.invalidLinks.push(link);
+            }
+          } catch (e) {
+            results.invalid++;
+            results.invalidLinks.push(link);
+          }
+        });
+
+        let message = `📊 Kết quả validate:\n✅ Hợp lệ: ${results.valid}\n❌ Không hợp lệ: ${results.invalid}`;
+        if (results.invalidLinks.length > 0) {
+          message += `\n\n❌ Link không hợp lệ:\n${results.invalidLinks
+            .slice(0, 5)
+            .join("\n")}`;
+          if (results.invalidLinks.length > 5) {
+            message += `\n... và ${results.invalidLinks.length - 5} link khác`;
+          }
+        }
+        showNotification(message, results.invalid > 0 ? "error" : "success");
+      });
+
+      // Hàm lấy comment_id từ link bình luận
+      function extractCommentID(commentLink) {
+        try {
+          const url = new URL(commentLink);
+          const commentId = url.searchParams.get("comment_id");
+          return commentId || null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      // Hàm lấy danh sách comment_id từ các link bình luận
+      function getCommentIDsFromLinks(commentLinks) {
+        const commentIDs = [];
+        for (const link of commentLinks) {
+          const cid = extractCommentID(link);
+          if (cid) {
+            commentIDs.push(cid);
+          }
+        }
+        return commentIDs;
+      }
+
+      function renderResults(results) {
+        outEl.innerHTML = "";
+        let total = 0;
+        let totalWithCommentId = 0;
+        let totalValidCommentId = 0;
+        const allCommentIds = new Set();
+
+        results.forEach((item, itemIndex) => {
+          const wrap = document.createElement("div");
+          wrap.className = "link-item";
+          wrap.setAttribute("data-original", item.original);
+          wrap.setAttribute("data-index", itemIndex);
+          const txt = document.createElement("div");
+          txt.className = "link-text";
+
+          const pre = document.createElement("div");
+          pre.style.display = "flex";
+          pre.style.flexDirection = "column";
+          pre.style.gap = "6px";
+
+          const title = document.createElement("div");
+          title.className = "small muted";
+          title.textContent = item.original;
+          pre.appendChild(title);
+
+          const linksContainer = document.createElement("div");
+          linksContainer.className = "links-container";
+
+          item.generated.forEach((g, genIndex) => {
+            const linkContainer = document.createElement("div");
+            linkContainer.className = "link-container";
+            linkContainer.setAttribute("data-link", g);
+
+            // Checkbox cho bulk operations
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.className = "link-checkbox";
+            checkbox.addEventListener("change", updateBulkActions);
+            linkContainer.appendChild(checkbox);
+
+            const a = document.createElement("a");
+            a.href = g;
+            a.target = "_blank";
+            a.textContent = g;
+            a.style.color = "#06b6d4";
+            a.style.textDecoration = "none";
+            a.addEventListener("mouseenter", () => {
+              showLinkPreview(g);
+            });
+            a.addEventListener("mouseleave", () => {
+              setTimeout(() => {
+                if (!linkPreview.matches(":hover")) {
+                  linkPreview.classList.remove("show");
+                }
+              }, 500);
+            });
+
+            // Kiểm tra và hiển thị comment_id
+            let commentId = null;
+            try {
+              const url = new URL(g);
+              commentId = url.searchParams.get("comment_id");
+              if (commentId) {
+                totalWithCommentId++;
+                allCommentIds.add(commentId);
+                if (/^\d{17}$/.test(commentId)) {
+                  totalValidCommentId++;
+                }
+              }
+            } catch (e) {}
+
+            const statusBadge = document.createElement("span");
+            statusBadge.className = "status-badge status-success";
+            if (commentId && /^\d{17}$/.test(commentId)) {
+              statusBadge.textContent = `✓ ID: ${commentId}`;
+              statusBadge.title =
+                "Comment ID hợp lệ (17 số). Lưu ý: ID phải là ID thực tế từ Facebook để Traffic90 chấp nhận!";
+            } else if (commentId) {
+              statusBadge.textContent = "⚠ ID không đúng";
+              statusBadge.className = "status-badge status-error";
+              statusBadge.title = "Comment ID không đúng format (cần 17 số)";
+            } else {
+              statusBadge.textContent = "❌ Thiếu ID";
+              statusBadge.className = "status-badge status-error";
+              statusBadge.title =
+                "Link thiếu comment_id - Traffic90 sẽ báo lỗi!";
+            }
+
+            // Nút copy comment_id
+            if (commentId) {
+              const copyCidBtn = document.createElement("button");
+              copyCidBtn.textContent = "Copy ID";
+              copyCidBtn.className = "copy-cid-btn";
+              copyCidBtn.onclick = () => {
+                navigator.clipboard.writeText(commentId);
+                showNotification(`✅ Đã copy Comment_ID: ${commentId}`);
+              };
+              linkContainer.appendChild(copyCidBtn);
+            }
+
+            // Nút xóa link đơn lẻ
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Xóa";
+            deleteBtn.className = "delete-link-btn";
+            deleteBtn.onclick = () => {
+              if (confirm("Bạn có chắc muốn xóa link này?")) {
+                // Tìm lại item trong results vì index có thể thay đổi
+                const currentResults = window._generated_results || results;
+                const foundItem = currentResults.find(
+                  (r) => r.original === item.original
+                );
+                if (foundItem) {
+                  const linkIndex = foundItem.generated.indexOf(g);
+                  if (linkIndex > -1) {
+                    foundItem.generated.splice(linkIndex, 1);
+                    if (foundItem.generated.length === 0) {
+                      const itemIdx = currentResults.indexOf(foundItem);
+                      if (itemIdx > -1) {
+                        currentResults.splice(itemIdx, 1);
+                      }
+                    }
+                    renderResults(currentResults);
+                    window._generated_results = currentResults;
+                    showNotification("✅ Đã xóa link!");
+                  }
+                }
+              }
+            };
+            linkContainer.appendChild(deleteBtn);
+
+            linkContainer.appendChild(a);
+            linkContainer.appendChild(statusBadge);
+            linksContainer.appendChild(linkContainer);
+            total++;
+          });
+
+          pre.appendChild(linksContainer);
+          txt.appendChild(pre);
+
+          const actions = document.createElement("div");
+          actions.className = "actions";
+          const copyBtn = document.createElement("button");
+          copyBtn.textContent = "Copy";
+          copyBtn.style.padding = "6px 10px";
+          copyBtn.style.fontSize = "12px";
+          copyBtn.style.marginTop = "0";
+          copyBtn.onclick = () => {
+            navigator.clipboard.writeText(item.generated.join("\n"));
+            showNotification("✅ Đã sao chép links!");
+          };
+          actions.appendChild(copyBtn);
+
+          // Nút check trên qq88.traffic90.com
+          const checkBtn = document.createElement("button");
+          checkBtn.textContent = "Check";
+          checkBtn.style.padding = "6px 10px";
+          checkBtn.style.fontSize = "12px";
+          checkBtn.style.marginTop = "0";
+          checkBtn.style.marginLeft = "6px";
+          checkBtn.style.background = "#f59e0b";
+          checkBtn.style.color = "#fff";
+          checkBtn.onclick = async () => {
+            // Lấy cấu hình từ input
+            const safeMode = document.getElementById("safeMode")?.checked || false;
+            const maxLinks = parseInt(document.getElementById("maxLinksPerCheck")?.value || "5") || 5;
+            let baseDelay = parseInt(document.getElementById("tabDelay")?.value || "12") || 12;
+            const useRandomDelay = document.getElementById("randomDelay")?.checked !== false;
+            const checkOneByOne = document.getElementById("checkOneByOne")?.checked || false;
+            const exportForManual = document.getElementById("exportForManual")?.checked || false;
+            const batchPause = parseInt(document.getElementById("batchPause")?.value || "2") || 2;
+            const maxLinksPerSession = parseInt(document.getElementById("maxLinksPerSession")?.value || "20") || 20;
+            const warmupDelay = parseInt(document.getElementById("warmupDelay")?.value || "10") || 10;
+            const autoCloseTabs = document.getElementById("autoCloseTabs")?.checked || false;
+            const autoCloseDelay = parseInt(document.getElementById("autoCloseDelay")?.value || "30") || 30;
+            const maxLinksPerDay = parseInt(document.getElementById("maxLinksPerDay")?.value || "50") || 50;
+            const batchJitter = parseInt(document.getElementById("batchJitter")?.value || "2") || 2;
+            const humanLike = document.getElementById("humanLike")?.checked !== false;
+            
+            // Safe Mode: tăng delay lên 15-30 giây
+            if (safeMode) {
+              baseDelay = Math.max(15, baseDelay);
+            }
+            
+            // Kiểm tra giới hạn session
+            const sessionKey = 'traffic90_session_count';
+            const sessionStartKey = 'traffic90_session_start';
+            const dailyKey = 'traffic90_daily_count';
+            const dailyStartKey = 'traffic90_daily_start';
+            const now = Date.now();
+            const sessionStart = parseInt(localStorage.getItem(sessionStartKey) || "0");
+            const dailyStart = parseInt(localStorage.getItem(dailyStartKey) || "0");
+            const oneHour = 60 * 60 * 1000;
+            const oneDay = 24 * 60 * 60 * 1000;
+            
+            // Reset session sau 1 giờ
+            if (now - sessionStart > oneHour) {
+              localStorage.setItem(sessionKey, "0");
+              localStorage.setItem(sessionStartKey, now.toString());
+            }
+            
+            // Reset daily limit sau 24 giờ
+            if (now - dailyStart > oneDay) {
+              localStorage.setItem(dailyKey, "0");
+              localStorage.setItem(dailyStartKey, now.toString());
+            }
+            
+            let sessionCount = parseInt(localStorage.getItem(sessionKey) || "0");
+            let dailyCount = parseInt(localStorage.getItem(dailyKey) || "0");
+            
+            // Kiểm tra giới hạn hàng ngày
+            if (dailyCount >= maxLinksPerDay) {
+              showNotification(`❌ Đã đạt giới hạn ${maxLinksPerDay} link/ngày!\n⏰ Vui lòng đợi đến ngày mai.`, "error");
+              return;
+            }
+            
+            // Giới hạn số lượng link
+            const linksToOpen = item.generated.slice(0, maxLinks);
+            const totalLinks = item.generated.length;
+            
+            // Export để check thủ công
+            if (exportForManual) {
+              const exportText = linksToOpen.map((link, idx) => {
+                const checkUrl = `https://qq88.traffic90.com/user/nhiem-vu/lay-nhiem-vu-rai-link/690d7aa5a68ea2a9f3865cdc?link=${encodeURIComponent(link)}`;
+                return `${idx + 1}. ${checkUrl}`;
+              }).join('\n\n');
+              
+              navigator.clipboard.writeText(exportText);
+              showNotification(`✅ Đã copy ${linksToOpen.length} link để check thủ công!\n📋 Đã lưu vào clipboard.`, "success");
+              return;
+            }
+            
+            if (sessionCount >= maxLinksPerSession) {
+              showNotification(`❌ Đã đạt giới hạn ${maxLinksPerSession} link/session!\n⏰ Vui lòng đợi 1 giờ hoặc reset session.`, "error");
+              return;
+            }
+            
+            if (totalLinks > maxLinks) {
+              if (
+                !confirm(
+                  `⚠️ Bạn có ${totalLinks} link nhưng giới hạn là ${maxLinks} link/lần.\n\nChỉ mở ${maxLinks} link đầu tiên.\n\nBạn có muốn tiếp tục?`
+                )
+              ) {
+                return;
+              }
+            } else if (linksToOpen.length > 5 && !safeMode) {
+              if (
+                !confirm(
+                  `⚠️ Bạn sẽ mở ${linksToOpen.length} tab. Điều này có thể bị ban!\n\nKhuyến nghị: Bật Safe Mode hoặc giảm số lượng link.\n\nBạn có muốn tiếp tục?`
+                )
+              ) {
+                return;
+              }
+            }
+
+            // Warm-up delay
+            if (warmupDelay > 0) {
+              showNotification(`⏳ Warm-up delay: ${warmupDelay} giây...`);
+              await new Promise(resolve => setTimeout(resolve, warmupDelay * 1000));
+            }
+            
+            // Hàm tính delay (có thể random, ±50% trong Safe Mode, human-like)
+            const getDelay = (index) => {
+              let delay = baseDelay;
+              
+              if (useRandomDelay) {
+                const variation = safeMode ? baseDelay * 0.5 : baseDelay * 0.3; // ±50% trong Safe Mode
+                const minDelay = Math.max(5, baseDelay - variation);
+                const maxDelay = baseDelay + variation;
+                delay = Math.random() * (maxDelay - minDelay) + minDelay;
+              }
+              
+              // Human-like: thêm delay ngẫu nhiên nhỏ giữa các link
+              if (humanLike && index > 0) {
+                const humanJitter = Math.random() * 3 + 1; // 1-4 giây thêm
+                delay += humanJitter;
+              }
+              
+              return Math.floor(delay * 1000);
+            };
+            
+            // Lưu danh sách tab để đóng tự động
+            const openedTabs = [];
+
+            // Check từng link một với xác nhận
+            if (checkOneByOne) {
+              for (let i = 0; i < linksToOpen.length; i++) {
+                if (sessionCount >= maxLinksPerSession) {
+                  showNotification(`❌ Đã đạt giới hạn ${maxLinksPerSession} link/session!`, "error");
+                  break;
+                }
+                
+                if (dailyCount >= maxLinksPerDay) {
+                  showNotification(`❌ Đã đạt giới hạn ${maxLinksPerDay} link/ngày!`, "error");
+                  break;
+                }
+                
+                const link = linksToOpen[i];
+                const checkUrl = `https://qq88.traffic90.com/user/nhiem-vu/lay-nhiem-vu-rai-link/690d7aa5a68ea2a9f3865cdc?link=${encodeURIComponent(link)}`;
+                
+                if (confirm(`⚠️ Link ${i + 1}/${linksToOpen.length}\n\nMở link này?\n\n${link.substring(0, 80)}...`)) {
+                  const newTab = window.open(checkUrl, "_blank");
+                  if (newTab && autoCloseTabs) {
+                    openedTabs.push(newTab);
+                    setTimeout(() => {
+                      try {
+                        newTab.close();
+                      } catch (e) {
+                        // Tab có thể đã bị đóng
+                      }
+                    }, autoCloseDelay * 1000);
+                  }
+                  
+                  sessionCount++;
+                  dailyCount++;
+                  localStorage.setItem(sessionKey, sessionCount.toString());
+                  localStorage.setItem(dailyKey, dailyCount.toString());
+                  
+                  // Pause giữa các link (trừ link cuối)
+                  if (i < linksToOpen.length - 1) {
+                    const delay = getDelay(i);
+                    showNotification(`⏳ Đã mở link ${i + 1}/${linksToOpen.length}. Đợi ${Math.round(delay/1000)}s trước link tiếp theo...`);
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                  }
+                } else {
+                  showNotification(`⏸️ Đã dừng ở link ${i + 1}/${linksToOpen.length}`);
+                  break;
+                }
+              }
+              showNotification(`✅ Đã check ${Math.min(sessionCount, linksToOpen.length)} link!`);
+              return;
+            }
+
+            // Tính tổng delay và mở từng link
+            let cumulativeDelay = 0;
+            let openedCount = 0;
+            linksToOpen.forEach((link, index) => {
+              if (sessionCount >= maxLinksPerSession || dailyCount >= maxLinksPerDay) return;
+              
+              cumulativeDelay += index === 0 ? 0 : getDelay(index);
+              setTimeout(() => {
+                if (sessionCount < maxLinksPerSession && dailyCount < maxLinksPerDay) {
+                  const checkUrl = `https://qq88.traffic90.com/user/nhiem-vu/lay-nhiem-vu-rai-link/690d7aa5a68ea2a9f3865cdc?link=${encodeURIComponent(link)}`;
+                  const newTab = window.open(checkUrl, "_blank");
+                  
+                  if (newTab && autoCloseTabs) {
+                    openedTabs.push(newTab);
+                    setTimeout(() => {
+                      try {
+                        newTab.close();
+                      } catch (e) {
+                        // Tab có thể đã bị đóng
+                      }
+                    }, autoCloseDelay * 1000);
+                  }
+                  
+                  sessionCount++;
+                  dailyCount++;
+                  openedCount++;
+                  localStorage.setItem(sessionKey, sessionCount.toString());
+                  localStorage.setItem(dailyKey, dailyCount.toString());
+                }
+              }, cumulativeDelay);
+            });
+            
+            const avgDelay = useRandomDelay ? `${baseDelay}±${Math.round(baseDelay * (safeMode ? 0.5 : 0.3))}` : baseDelay;
+            const totalTime = Math.round((cumulativeDelay + getDelay(linksToOpen.length - 1)) / 60000);
+            
+            // Tính batch pause với jitter
+            let finalBatchPause = batchPause;
+            if (batchJitter > 0) {
+              const jitter = Math.random() * batchJitter * 2 - batchJitter; // ±batchJitter
+              finalBatchPause = Math.max(0, batchPause + jitter);
+            }
+            
+            showNotification(
+              `⚠️ Đang mở ${linksToOpen.length} link (delay: ${avgDelay}s${useRandomDelay ? ' (random)' : ''}${safeMode ? ' [Safe Mode]' : ''}${humanLike ? ' [Human-like]' : ''})...\n⏱️ Tổng thời gian: ~${totalTime} phút\n📊 Session: ${sessionCount}/${maxLinksPerSession} link\n📅 Hôm nay: ${dailyCount}/${maxLinksPerDay} link`
+            );
+            
+            // Pause sau khi mở xong batch (với jitter)
+            if (finalBatchPause > 0 && linksToOpen.length > 0) {
+              setTimeout(() => {
+                showNotification(`⏸️ Đã hoàn thành batch. Pause ${Math.round(finalBatchPause * 10) / 10} phút trước batch tiếp theo...`);
+              }, cumulativeDelay + getDelay(linksToOpen.length - 1));
+            }
+          };
+          actions.appendChild(checkBtn);
+
+          wrap.appendChild(txt);
+          wrap.appendChild(actions);
+          outEl.appendChild(wrap);
+        });
+
+        statsEl.textContent = `Tạo: ${total} links`;
+
+        // Hiển thị thống kê chi tiết
+        if (total > 0) {
+          statsDetail.style.display = "flex";
+          statsDetail.innerHTML = `
+            <div class="stat-item"><span>📊 Tổng link:</span> <span class="stat-value">${total}</span></div>
+            <div class="stat-item"><span>✅ Có Comment_ID:</span> <span class="stat-value">${totalWithCommentId}</span></div>
+            <div class="stat-item"><span>✓ Comment_ID hợp lệ (17 số):</span> <span class="stat-value">${totalValidCommentId}</span></div>
+            <div class="stat-item"><span>🔢 Số Comment_ID unique:</span> <span class="stat-value">${allCommentIds.size}</span></div>
+          `;
+
+          // Hiển thị search box, sort buttons và filter buttons
+          searchBox.style.display = "block";
+          sortButtons.style.display = "flex";
+          filterButtons.style.display = "flex";
+          dashboard.style.display = "grid";
+          batchControls.style.display = "flex";
+
+          // Cập nhật dashboard
+          updateDashboard(results);
+        }
+      }
+
+      // Update Dashboard Statistics
+      function updateDashboard(results) {
+        const total = results.reduce((sum, r) => sum + r.generated.length, 0);
+        let valid = 0;
+        let invalid = 0;
+        const commentIds = new Set();
+        const dailyStats = {};
+
+        results.forEach((item) => {
+          item.generated.forEach((link) => {
+            try {
+              const url = new URL(link);
+              const cid = url.searchParams.get("comment_id");
+              const date = new Date().toDateString();
+              if (!dailyStats[date])
+                dailyStats[date] = { valid: 0, invalid: 0 };
+
+              if (cid) {
+                commentIds.add(cid);
+                if (/^\d{17}$/.test(cid)) {
+                  valid++;
+                  dailyStats[date].valid++;
+                } else {
+                  invalid++;
+                  dailyStats[date].invalid++;
+                }
+              } else {
+                invalid++;
+                dailyStats[date].invalid++;
+              }
+            } catch (e) {
+              invalid++;
+            }
+          });
+        });
+
+        document.getElementById("dashboardTotal").textContent = total;
+        document.getElementById("dashboardValid").textContent = valid;
+        document.getElementById("dashboardInvalid").textContent = invalid;
+        document.getElementById("dashboardUnique").textContent =
+          commentIds.size;
+        const successRate = total > 0 ? Math.round((valid / total) * 100) : 0;
+        document.getElementById("dashboardSuccess").textContent =
+          successRate + "%";
+
+        // Update analytics chart if exists
+        updateAnalyticsChart(results);
+      }
+
+      // Analytics Chart
+      function updateAnalyticsChart(results) {
+        let chartContainer = document.getElementById("analyticsChart");
+        if (!chartContainer) {
+          chartContainer = document.createElement("div");
+          chartContainer.id = "analyticsChart";
+          chartContainer.className = "analytics-chart";
+          dashboard.appendChild(chartContainer);
+        }
+
+        const stats = {};
+        results.forEach((item) => {
+          item.generated.forEach((link) => {
+            try {
+              const url = new URL(link);
+              const domain = url.hostname;
+              stats[domain] = (stats[domain] || 0) + 1;
+            } catch (e) {}
+          });
+        });
+
+        const maxValue = Math.max(...Object.values(stats), 1);
+        chartContainer.innerHTML = "";
+
+        Object.entries(stats).forEach(([domain, count]) => {
+          const bar = document.createElement("div");
+          bar.className = "chart-bar";
+          bar.style.height = `${(count / maxValue) * 100}%`;
+          bar.setAttribute("data-value", count);
+          bar.title = `${domain}: ${count}`;
+          chartContainer.appendChild(bar);
+        });
+      }
+
+      // Hàm chuẩn hóa link - đảm bảo link có comment_id
+      function normalizeLink(
+        link,
+        usedIDs = null,
+        commentIdMode = "auto",
+        commentIDPool = null
+      ) {
+        try {
+          const url = new URL(link);
+
+          // Kiểm tra xem có phải link Facebook không
+          const isFacebookLink =
+            url.hostname.includes("facebook.com") ||
+            url.hostname.includes("fb.com") ||
+            url.hostname.includes("m.facebook.com") ||
+            url.hostname.includes("www.facebook.com");
+
+          if (!isFacebookLink) {
+            return null; // Không phải link Facebook
+          }
+
+          // Xử lý theo chế độ comment_id
+          if (commentIdMode === "none") {
+            // Không thêm comment_id
+            url.searchParams.delete("comment_id");
+            return url.toString();
+          }
+
+          // Chế độ "combine" - lấy comment_id từ link bình luận
+          // QUAN TRỌNG: Mỗi comment_id chỉ dùng 1 lần để tránh bị khóa nick
+          if (
+            commentIdMode === "combine" &&
+            commentIDPool &&
+            commentIDPool.length > 0
+          ) {
+            const usedSet = usedIDs || window._usedCommentIDs;
+
+            // Tìm comment_id chưa được dùng
+            let selectedCID = null;
+            for (const cid of commentIDPool) {
+              if (!usedSet.has(cid)) {
+                selectedCID = cid;
+                usedSet.add(cid); // Đánh dấu đã dùng
+                break;
+              }
+            }
+
+            // Nếu tìm thấy comment_id chưa dùng, sử dụng nó
+            if (selectedCID) {
+              url.searchParams.set("comment_id", selectedCID);
+              return url.toString();
+            }
+
+            // Nếu tất cả comment_id đã được dùng, không tạo link mới
+            // (tránh dùng lại để không bị khóa nick)
+            return null; // Trả về null để báo không thể tạo thêm link
+          }
+
+          if (commentIdMode === "keep") {
+            // Giữ nguyên comment_id từ link gốc (nếu có)
+            // QUAN TRỌNG: Chế độ này dùng cho link có comment_id thực tế từ Facebook
+            if (url.searchParams.has("comment_id")) {
+              const existingCID = url.searchParams.get("comment_id");
+              const usedSet = usedIDs || window._usedCommentIDs;
+              // Với chế độ "keep", ta giữ nguyên comment_id gốc (kể cả không đúng format 17 số)
+              // Vì đây có thể là comment_id thực tế từ Facebook
+              if (usedSet.has(existingCID)) {
+                // Chỉ tạo mới nếu trùng với ID đã dùng trong batch này
+                // Nhưng vẫn giữ format gốc nếu có thể
+                return randomizeCommentID(link, usedIDs);
+              }
+              usedSet.add(existingCID);
+              // Giữ nguyên link với comment_id gốc
+              return link;
+            }
+            // Nếu không có comment_id, giữ nguyên link (không thêm)
+            // Điều này cho phép dùng link Facebook không có comment_id
+            return link;
+          }
+
+          // Chế độ "auto" - tự động thêm comment_id mới
+          // Nếu đã có comment_id, kiểm tra xem có trùng không
+          if (url.searchParams.has("comment_id")) {
+            const existingCID = url.searchParams.get("comment_id");
+            const usedSet = usedIDs || window._usedCommentIDs;
+            if (usedSet.has(existingCID) || !/^\d{17}$/.test(existingCID)) {
+              // Nếu trùng hoặc không đúng format, tạo ID mới
+              return randomizeCommentID(link, usedIDs);
+            }
+            usedSet.add(existingCID);
+            return link;
+          }
+
+          // Tự động thêm comment_id cho mọi link Facebook
+          // Điều này đảm bảo không bao giờ bị lỗi "không tìm thấy link trong comment"
+          return randomizeCommentID(link, usedIDs);
+        } catch (e) {
+          return null;
+        }
+      }
+
+      generateBtn.addEventListener("click", () => {
+        const raw = linksEl.value.trim();
+        if (!raw) {
+          showNotification("❌ Vui lòng nhập link bài viết.", "error");
+          return;
+        }
+
+        const lines = raw
+          .split(/\r?\n/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        const count = Math.max(1, parseInt(countEl.value) || 1);
+        const length = Math.max(6, parseInt(lenEl.value) || 130);
+        const mode = modeEl.value;
+        const commentIdMode = commentIdModeEl.value;
+
+        // Cảnh báo khi dùng comment_id random (chế độ "auto")
+        if (commentIdMode === "auto") {
+          if (
+            !confirm(
+              `⚠️ CẢNH BÁO: Bạn đang dùng chế độ "Tự động" với Comment_ID random!\n\n❌ Comment_ID random (17 số) KHÔNG phải comment thật trên Facebook.\n❌ Facebook có thể phát hiện và BAN tài khoản!\n❌ Traffic90 có thể báo lỗi "Không tìm thấy link trong comment"!\n\n✅ KHUYẾN NGHỊ:\n- Dùng chế độ "Kết hợp" với link bình luận thật từ Facebook\n- Hoặc chế độ "Giữ nguyên" nếu link đã có comment_id thật\n\nBạn có chắc chắn muốn tiếp tục với Comment_ID random?`
+            )
+          ) {
+            return;
+          }
+        }
+
+        // Xử lý link bình luận nếu có
+        let commentIDPool = null;
+        if (commentIdMode === "combine") {
+          const commentLinksRaw = commentLinksEl.value.trim();
+          if (!commentLinksRaw) {
+            showNotification(
+              "❌ Chế độ 'Kết hợp' cần có link bình luận. Vui lòng nhập link bình luận.",
+              "error"
+            );
+            return;
+          }
+          const commentLinks = commentLinksRaw
+            .split(/\r?\n/)
+            .map((s) => s.trim())
+            .filter(Boolean);
+          commentIDPool = getCommentIDsFromLinks(commentLinks);
+          if (commentIDPool.length === 0) {
+            showNotification(
+              "❌ Không tìm thấy comment_id trong các link bình luận. Vui lòng kiểm tra lại.",
+              "error"
+            );
+            return;
+          }
+
+          // Cảnh báo nếu số lượng link yêu cầu > số comment_id
+          const totalRequested = lines.length * count;
+          if (totalRequested > commentIDPool.length) {
+            if (
+              !confirm(
+                `⚠️ CẢNH BÁO:\n\nBạn có ${commentIDPool.length} comment_id nhưng yêu cầu tạo ${totalRequested} link.\n\nMỗi comment_id chỉ dùng 1 lần để tránh bị khóa nick.\n\nTool sẽ chỉ tạo ${commentIDPool.length} link (bằng số comment_id có).\n\nBạn có muốn tiếp tục?`
+              )
+            ) {
+              return;
+            }
+          }
+
+          showNotification(
+            `✅ Đã tìm thấy ${commentIDPool.length} comment_id. Sẽ tạo tối đa ${commentIDPool.length} link (mỗi ID dùng 1 lần).`
+          );
+        }
+
+        // Tạo Set riêng để theo dõi comment IDs trong batch này
+        const batchUsedIDs = new Set();
+        // Set để theo dõi các link đã tạo, đảm bảo không trùng
+        const generatedLinksSet = new Set();
+
+        const results = [];
+        const totalTasks = lines.length;
+        let completedTasks = 0;
+
+        // Hiển thị progress bar
+        progressBar.style.display = "block";
+        progressFill.style.width = "0%";
+
+        // Hàm cập nhật progress
+        const updateProgress = () => {
+          completedTasks++;
+          const percent = Math.round((completedTasks / totalTasks) * 100);
+          progressFill.style.width = percent + "%";
+        };
+
+        for (const link of lines) {
+          // Bước 1: Chuẩn hóa link gốc - đảm bảo có comment_id
+          const normalizedLink = normalizeLink(
+            link,
+            batchUsedIDs,
+            commentIdMode,
+            commentIDPool
+          );
+
+          if (!normalizedLink) {
+            showNotification(
+              `⚠️ Link không hợp lệ: ${link.substring(0, 50)}...`,
+              "error"
+            );
+            continue;
+          }
+
+          // Bước 2: Tạo nhiều link từ link đã chuẩn hóa
+          let arr = [];
+          let attempts = 0;
+          const maxAttemptsPerLink = 50; // Giới hạn số lần thử để tránh vòng lặp vô hạn
+
+          while (arr.length < count && attempts < count * maxAttemptsPerLink) {
+            attempts++;
+            const token = makeToken(length);
+            let newLink = createLongLink(normalizedLink, token, mode);
+
+            // Đảm bảo luôn có link
+            if (!newLink) {
+              newLink = normalizedLink;
+            }
+
+            // Xử lý comment_id theo chế độ đã chọn
+            try {
+              const url = new URL(newLink);
+
+              // Đảm bảo link vẫn là link Facebook hợp lệ
+              const isFacebookLink =
+                url.hostname.includes("facebook.com") ||
+                url.hostname.includes("fb.com") ||
+                url.hostname.includes("m.facebook.com") ||
+                url.hostname.includes("www.facebook.com");
+
+              if (!isFacebookLink) {
+                // Nếu không phải link Facebook, dùng link đã chuẩn hóa
+                newLink = normalizedLink;
+              } else {
+                // Xử lý theo chế độ comment_id
+                if (commentIdMode === "none") {
+                  // Không thêm comment_id
+                  url.searchParams.delete("comment_id");
+                  newLink = url.toString();
+                } else if (commentIdMode === "keep") {
+                  // Giữ nguyên comment_id từ link đã chuẩn hóa (nếu có)
+                  // QUAN TRỌNG: Với chế độ "keep", ta phải giữ nguyên comment_id gốc
+                  if (!url.searchParams.has("comment_id")) {
+                    // Nếu không có, lấy từ link đã chuẩn hóa
+                    try {
+                      const normalizedUrl = new URL(normalizedLink);
+                      if (normalizedUrl.searchParams.has("comment_id")) {
+                        const cid =
+                          normalizedUrl.searchParams.get("comment_id");
+                        url.searchParams.set("comment_id", cid);
+                        newLink = url.toString();
+                      }
+                    } catch (e) {}
+                  }
+                  // Nếu đã có comment_id, giữ nguyên (không thay đổi)
+                  // Đảm bảo comment_id từ link gốc được giữ lại
+                } else if (commentIdMode === "combine") {
+                  // Chế độ "combine" - đảm bảo có comment_id từ pool
+                  // QUAN TRỌNG: Luôn đảm bảo comment_id có trong link cuối cùng
+                  let finalCommentId = null;
+
+                  // Ưu tiên lấy từ link đã chuẩn hóa (nếu có)
+                  try {
+                    const normalizedUrl = new URL(normalizedLink);
+                    if (normalizedUrl.searchParams.has("comment_id")) {
+                      finalCommentId =
+                        normalizedUrl.searchParams.get("comment_id");
+                    }
+                  } catch (e) {}
+
+                  // Nếu không có, lấy từ pool (mỗi comment_id chỉ dùng 1 lần)
+                  if (
+                    !finalCommentId &&
+                    commentIDPool &&
+                    commentIDPool.length > 0
+                  ) {
+                    // Tìm comment_id chưa được dùng
+                    let selectedCID = null;
+                    for (const cid of commentIDPool) {
+                      if (!batchUsedIDs.has(cid)) {
+                        selectedCID = cid;
+                        batchUsedIDs.add(cid); // Đánh dấu đã dùng
+                        break;
+                      }
+                    }
+
+                    // Nếu tìm thấy comment_id chưa dùng, sử dụng nó
+                    if (selectedCID) {
+                      finalCommentId = selectedCID;
+                    }
+                    // Nếu tất cả đã dùng, finalCommentId sẽ null (không tạo link mới)
+                  }
+
+                  // Đảm bảo comment_id được thêm vào link
+                  if (finalCommentId) {
+                    url.searchParams.set("comment_id", finalCommentId);
+                    newLink = url.toString();
+                  } else if (!url.searchParams.has("comment_id")) {
+                    // Nếu vẫn không có comment_id trong chế độ "combine", 
+                    // không fallback về random (sẽ được xử lý ở phần validation sau)
+                    // Để trống để phần validation sau sẽ skip link này
+                    newLink = url.toString(); // Giữ nguyên link, validation sau sẽ xử lý
+                  }
+                  // Nếu đã có comment_id trong url, giữ nguyên
+                } else {
+                  // Chế độ "auto" - đảm bảo có comment_id
+                  if (!url.searchParams.has("comment_id")) {
+                    newLink = randomizeCommentID(newLink, batchUsedIDs);
+                  } else {
+                    // Kiểm tra xem comment_id có trùng không và đúng format (17 số)
+                    const existingCID = url.searchParams.get("comment_id");
+                    if (
+                      batchUsedIDs.has(existingCID) ||
+                      !/^\d{17}$/.test(existingCID)
+                    ) {
+                      // Nếu trùng hoặc không đúng format, tạo ID mới
+                      newLink = randomizeCommentID(newLink, batchUsedIDs);
+                    } else {
+                      batchUsedIDs.add(existingCID);
+                    }
+                  }
+                }
+              }
+            } catch (e) {
+              // Nếu không parse được, dùng link đã chuẩn hóa
+              newLink = normalizedLink;
+            }
+
+            // Final validation cho chế độ "auto" và "combine"
+            if (commentIdMode === "auto" || commentIdMode === "combine") {
+              try {
+                const finalUrl = new URL(newLink);
+                if (!finalUrl.searchParams.has("comment_id")) {
+                  // Nếu chế độ "combine" và có pool, lấy từ pool (mỗi comment_id chỉ dùng 1 lần)
+                  if (
+                    commentIdMode === "combine" &&
+                    commentIDPool &&
+                    commentIDPool.length > 0
+                  ) {
+                    // Tìm comment_id chưa được dùng
+                    let selectedCID = null;
+                    for (const cid of commentIDPool) {
+                      if (!batchUsedIDs.has(cid)) {
+                        selectedCID = cid;
+                        batchUsedIDs.add(cid); // Đánh dấu đã dùng
+                        break;
+                      }
+                    }
+
+                    // Nếu tìm thấy comment_id chưa dùng, sử dụng nó
+                    if (selectedCID) {
+                      finalUrl.searchParams.set("comment_id", selectedCID);
+                      newLink = finalUrl.toString();
+                    } else {
+                      // Nếu tất cả comment_id đã được dùng, không tạo link mới (tránh bị khóa)
+                      continue; // Bỏ qua link này
+                    }
+                  } else {
+                    newLink = randomizeCommentID(newLink, batchUsedIDs);
+                  }
+                }
+              } catch (e) {
+                // Nếu vẫn lỗi, bỏ qua link này và thử lại
+                continue;
+              }
+            }
+
+            // Kiểm tra link không trùng - QUAN TRỌNG để đảm bảo mỗi link là duy nhất
+            if (!generatedLinksSet.has(newLink)) {
+              generatedLinksSet.add(newLink);
+              arr.push(newLink);
+            }
+            // Nếu link trùng, vòng lặp sẽ tiếp tục để tạo link mới với token khác
+          }
+
+          if (arr.length > 0) {
+            results.push({ original: link, generated: arr });
+          }
+
+          updateProgress();
+        }
+
+        // Ẩn progress bar khi hoàn thành
+        setTimeout(() => {
+          progressBar.style.display = "none";
+        }, 500);
+
+        if (results.length === 0) {
+          progressBar.style.display = "none";
+          statsDetail.style.display = "none";
+          searchBox.style.display = "none";
+          sortButtons.style.display = "none";
+          showNotification(
+            "❌ Không tạo được link nào. Vui lòng kiểm tra lại link.",
+            "error"
+          );
+          return;
+        }
+
+        // Cập nhật Set toàn cục với các ID đã tạo
+        batchUsedIDs.forEach((id) => window._usedCommentIDs.add(id));
+
+        window._generated_results = results;
+        const totalLinks = results.reduce(
+          (sum, item) => sum + item.generated.length,
+          0
+        );
+        renderResults(results);
+
+        // Lưu vào lịch sử
+        saveToHistory(results);
+
+        // Kiểm tra xem có đủ số lượng link yêu cầu không
+        const requestedCount = lines.length * count;
+        if (commentIdMode === "combine" && commentIDPool) {
+          // Với chế độ combine, số link tối đa = số comment_id
+          if (
+            totalLinks < commentIDPool.length &&
+            totalLinks < requestedCount
+          ) {
+            showNotification(
+              `⚠️ Đã tạo ${totalLinks}/${requestedCount} links. Chỉ có ${commentIDPool.length} comment_id (mỗi ID dùng 1 lần để tránh bị khóa).`,
+              "error"
+            );
+          } else if (
+            totalLinks === commentIDPool.length &&
+            requestedCount > commentIDPool.length
+          ) {
+            showNotification(
+              `✅ Đã tạo ${totalLinks} links (tối đa với ${commentIDPool.length} comment_id). Mỗi comment_id chỉ dùng 1 lần để tránh bị khóa nick.`,
+              "error"
+            );
+          } else {
+            showNotification(
+              `✅ Đã tạo ${totalLinks} links! Mỗi comment_id chỉ dùng 1 lần.`
+            );
+          }
+        } else if (totalLinks < requestedCount) {
+          showNotification(
+            `⚠️ Đã tạo ${totalLinks}/${requestedCount} links (một số link bị trùng đã được bỏ qua).`,
+            "error"
+          );
+        } else {
+          showNotification(
+            `✅ Đã tạo ${totalLinks} links! Tất cả đều không trùng nhau.`
+          );
+        }
+      });
+
+      /* =============================
+       ★★ NÚT RANDOM COMMENT_ID ★★
+       ============================= */
+      document.getElementById("randomCID").addEventListener("click", () => {
+        if (!window._generated_results) {
+          showNotification("❌ Chưa có link để random.", "error");
+          return;
+        }
+
+        // Tạo Set để theo dõi comment IDs khi random
+        const randomUsedIDs = new Set();
+
+        let updated = [];
+
+        window._generated_results.forEach((item) => {
+          let newGroup = [];
+          item.generated.forEach((link) => {
+            newGroup.push(randomizeCommentID(link, randomUsedIDs));
+          });
+          updated.push({
+            original: item.original,
+            generated: newGroup,
+          });
+        });
+
+        // Cập nhật Set toàn cục
+        randomUsedIDs.forEach((id) => window._usedCommentIDs.add(id));
+
+        window._generated_results = updated;
+        renderResults(updated);
+        showNotification(
+          "✅ Đã Random Comment_ID (Chuẩn Traffic90)! Tất cả ID đều duy nhất."
+        );
+      });
+
+      clearBtn.addEventListener("click", () => {
+        linksEl.value = "";
+        commentLinksEl.value = "";
+        outEl.innerHTML = "";
+        statsEl.textContent = "";
+        searchInput.value = "";
+        progressBar.style.display = "none";
+        progressFill.style.width = "0%";
+        statsDetail.style.display = "none";
+        searchBox.style.display = "none";
+        sortButtons.style.display = "none";
+        filterButtons.style.display = "none";
+        bulkActions.classList.remove("show");
+        dashboard.style.display = "none";
+        batchControls.style.display = "none";
+        window._generated_results = null;
+        window._usedCommentIDs.clear(); // Reset Set theo dõi comment IDs
+        window._commentIDUsageCount = null; // Reset đếm số lần sử dụng comment_id
+        showNotification("✅ Đã xóa tất cả!");
+      });
+
+      // Tìm kiếm
+      function performSearch() {
+        const query = searchInput.value.trim();
+        const regexQuery = regexSearch.value.trim();
+        const searchQuery = useRegex && regexQuery ? regexQuery : query;
+        const items = document.querySelectorAll(".link-item");
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          const original = item.getAttribute("data-original") || "";
+          const links = item.querySelectorAll("[data-link]");
+          let hasMatch = false;
+
+          if (!searchQuery) {
+            item.classList.remove("hidden");
+            visibleCount++;
+            return;
+          }
+
+          links.forEach((linkEl) => {
+            const link = linkEl.getAttribute("data-link") || "";
+            try {
+              if (useRegex && regexQuery) {
+                const regex = new RegExp(regexQuery, "i");
+                if (regex.test(link) || regex.test(original)) {
+                  hasMatch = true;
+                }
+              } else {
+                if (
+                  link.toLowerCase().includes(query.toLowerCase()) ||
+                  original.toLowerCase().includes(query.toLowerCase())
+                ) {
+                  hasMatch = true;
+                }
+              }
+            } catch (e) {
+              // Invalid regex, fallback to normal search
+              if (
+                link.toLowerCase().includes(query.toLowerCase()) ||
+                original.toLowerCase().includes(query.toLowerCase())
+              ) {
+                hasMatch = true;
+              }
+            }
+          });
+
+          if (hasMatch) {
+            item.classList.remove("hidden");
+            visibleCount++;
+          } else {
+            item.classList.add("hidden");
+          }
+        });
+
+        if (searchQuery) {
+          statsEl.textContent = `Hiển thị: ${visibleCount}/${items.length} links`;
+        } else {
+          statsEl.textContent = "";
+        }
+      }
+
+      searchInput.addEventListener("input", performSearch);
+      regexSearch.addEventListener("input", performSearch);
+
+      toggleAdvancedSearch.addEventListener("click", () => {
+        advancedSearch.style.display =
+          advancedSearch.style.display === "none" ? "block" : "none";
+      });
+
+      toggleRegex.addEventListener("click", () => {
+        useRegex = !useRegex;
+        toggleRegex.textContent = useRegex ? "Tắt Regex" : "Bật Regex";
+        performSearch();
+      });
+
+      // Sắp xếp
+      document.getElementById("sortOriginal").addEventListener("click", () => {
+        if (!window._generated_results) return;
+        window._generated_results.sort((a, b) =>
+          a.original.localeCompare(b.original)
+        );
+        renderResults(window._generated_results);
+        showNotification("✅ Đã sắp xếp theo link gốc!");
+      });
+
+      document.getElementById("sortGenerated").addEventListener("click", () => {
+        if (!window._generated_results) return;
+        window._generated_results.forEach((item) => {
+          item.generated.sort();
+        });
+        renderResults(window._generated_results);
+        showNotification("✅ Đã sắp xếp theo link đã tạo!");
+      });
+
+      document.getElementById("sortCommentId").addEventListener("click", () => {
+        if (!window._generated_results) return;
+        window._generated_results.forEach((item) => {
+          item.generated.sort((a, b) => {
+            try {
+              const urlA = new URL(a);
+              const urlB = new URL(b);
+              const cidA = urlA.searchParams.get("comment_id") || "";
+              const cidB = urlB.searchParams.get("comment_id") || "";
+              return cidA.localeCompare(cidB);
+            } catch (e) {
+              return 0;
+            }
+          });
+        });
+        renderResults(window._generated_results);
+        showNotification("✅ Đã sắp xếp theo Comment_ID!");
+      });
+
+      // Copy tất cả
+      copyAllBtn.addEventListener("click", () => {
+        if (!window._generated_results) {
+          showNotification("❌ Không có gì để copy.", "error");
+          return;
+        }
+        const all = window._generated_results.flatMap((r) => r.generated);
+        navigator.clipboard.writeText(all.join("\n"));
+        showNotification("✅ Đã sao chép tất cả link!");
+      });
+
+      // Copy Comment_IDs
+      copyCommentIdsBtn.addEventListener("click", () => {
+        if (!window._generated_results) {
+          showNotification("❌ Không có gì để copy.", "error");
+          return;
+        }
+        const commentIds = [];
+        window._generated_results.forEach((r) => {
+          r.generated.forEach((g) => {
+            try {
+              const url = new URL(g);
+              const cid = url.searchParams.get("comment_id");
+              if (cid) commentIds.push(cid);
+            } catch (e) {}
+          });
+        });
+        if (commentIds.length === 0) {
+          showNotification("❌ Không tìm thấy Comment_ID nào.", "error");
+          return;
+        }
+        navigator.clipboard.writeText(commentIds.join("\n"));
+        showNotification(`✅ Đã copy ${commentIds.length} Comment_ID!`);
+      });
+
+      // Export CSV
+      downloadCSVBtn.addEventListener("click", () => {
+        if (!window._generated_results) {
+          showNotification("❌ Không có gì để tải.", "error");
+          return;
+        }
+
+        const rows = ["original,generated"];
+        window._generated_results.forEach((r) => {
+          r.generated.forEach((g) => {
+            rows.push(
+              `"${r.original.replace(/"/g, '""')}","${g.replace(/"/g, '""')}"`
+            );
+          });
+        });
+
+        const blob = new Blob([rows.join("\n")], {
+          type: "text/csv;charset=utf-8;",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "links.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        showNotification("✅ Đã tải file CSV!");
+      });
+
+      // Export JSON
+      downloadJSONBtn.addEventListener("click", () => {
+        if (!window._generated_results) {
+          showNotification("❌ Không có gì để tải.", "error");
+          return;
+        }
+
+        const data = window._generated_results.map((r) => ({
+          original: r.original,
+          generated: r.generated,
+        }));
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "links.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showNotification("✅ Đã tải file JSON!");
+      });
+
+      // Export TXT
+      downloadTXTBtn.addEventListener("click", () => {
+        if (!window._generated_results) {
+          showNotification("❌ Không có gì để tải.", "error");
+          return;
+        }
+
+        const lines = window._generated_results.flatMap((r) => r.generated);
+        const blob = new Blob([lines.join("\n")], { type: "text/plain" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "links.txt";
+        a.click();
+        URL.revokeObjectURL(url);
+        showNotification("✅ Đã tải file TXT!");
+      });
+
+      // Giữ lại downloadBtn cũ để tương thích
+      if (downloadBtn) {
+        downloadBtn.addEventListener("click", () => {
+          downloadCSVBtn.click();
+        });
+      }
+
+      // Xóa link trùng lặp
+      removeDuplicatesBtn.addEventListener("click", () => {
+        if (!window._generated_results) {
+          showNotification("❌ Không có link để xóa trùng.", "error");
+          return;
+        }
+
+        let removed = 0;
+        const seen = new Set();
+        window._generated_results.forEach((item) => {
+          const originalGenerated = [...item.generated];
+          item.generated = item.generated.filter((link) => {
+            if (seen.has(link)) {
+              removed++;
+              return false;
+            }
+            seen.add(link);
+            return true;
+          });
+        });
+
+        // Xóa các item không còn link nào
+        window._generated_results = window._generated_results.filter(
+          (item) => item.generated.length > 0
+        );
+
+        if (removed > 0) {
+          renderResults(window._generated_results);
+          showNotification(`✅ Đã xóa ${removed} link trùng lặp!`);
+        } else {
+          showNotification("ℹ️ Không có link trùng lặp nào.");
+        }
+      });
+
+      // History Management
+      function saveToHistory(results) {
+        const history = JSON.parse(
+          localStorage.getItem("fbLinkGenHistory") || "[]"
+        );
+        const historyItem = {
+          timestamp: new Date().toISOString(),
+          count: results.reduce((sum, r) => sum + r.generated.length, 0),
+          results: results,
+        };
+        history.unshift(historyItem);
+        // Giữ tối đa 50 lịch sử
+        if (history.length > 50) {
+          history.pop();
+        }
+        localStorage.setItem("fbLinkGenHistory", JSON.stringify(history));
+        renderHistory();
+      }
+
+      function renderHistory() {
+        const history = JSON.parse(
+          localStorage.getItem("fbLinkGenHistory") || "[]"
+        );
+        historyList.innerHTML = "";
+        if (history.length === 0) {
+          historyList.innerHTML =
+            '<div style="text-align: center; color: var(--muted); padding: 20px;">Chưa có lịch sử</div>';
+          return;
+        }
+        history.forEach((item, index) => {
+          const div = document.createElement("div");
+          div.className = "history-item";
+          const date = new Date(item.timestamp);
+          div.innerHTML = `
+            <div style="font-weight: 600; margin-bottom: 4px;">${date.toLocaleString(
+              "vi-VN"
+            )}</div>
+            <div style="font-size: 11px; color: var(--muted);">${
+              item.count
+            } links</div>
+          `;
+          div.onclick = () => {
+            window._generated_results = item.results;
+            renderResults(item.results);
+            historyPanel.classList.remove("open");
+            showNotification(`✅ Đã tải lại ${item.count} links từ lịch sử!`);
+          };
+          historyList.appendChild(div);
+        });
+      }
+
+      showHistoryBtn.addEventListener("click", () => {
+        renderHistory();
+        historyPanel.classList.toggle("open");
+      });
+
+      closeHistoryBtn.addEventListener("click", () => {
+        historyPanel.classList.remove("open");
+      });
+
+      clearHistoryBtn.addEventListener("click", () => {
+        if (confirm("Bạn có chắc muốn xóa toàn bộ lịch sử?")) {
+          localStorage.removeItem("fbLinkGenHistory");
+          renderHistory();
+          showNotification("✅ Đã xóa lịch sử!");
+        }
+      });
+
+      // Bulk Operations
+      function updateBulkActions() {
+        const checked = document.querySelectorAll(
+          ".link-checkbox:checked"
+        ).length;
+        if (checked > 0) {
+          bulkActions.classList.add("show");
+          document.getElementById(
+            "bulkCount"
+          ).textContent = `Đã chọn: ${checked}`;
+        } else {
+          bulkActions.classList.remove("show");
+        }
+      }
+
+      document.getElementById("bulkSelectAll").addEventListener("click", () => {
+        document
+          .querySelectorAll(".link-checkbox")
+          .forEach((cb) => (cb.checked = true));
+        updateBulkActions();
+      });
+
+      document
+        .getElementById("bulkDeselectAll")
+        .addEventListener("click", () => {
+          document
+            .querySelectorAll(".link-checkbox")
+            .forEach((cb) => (cb.checked = false));
+          updateBulkActions();
+        });
+
+      document.getElementById("bulkDelete").addEventListener("click", () => {
+        const checked = Array.from(
+          document.querySelectorAll(".link-checkbox:checked")
+        );
+        if (checked.length === 0) return;
+        if (!confirm(`Bạn có chắc muốn xóa ${checked.length} link đã chọn?`))
+          return;
+
+        checked.forEach((cb) => {
+          const linkContainer = cb.closest("[data-link]");
+          if (linkContainer) {
+            const link = linkContainer.getAttribute("data-link");
+            const currentResults = window._generated_results;
+            currentResults.forEach((item) => {
+              const index = item.generated.indexOf(link);
+              if (index > -1) {
+                item.generated.splice(index, 1);
+              }
+            });
+          }
+        });
+
+        window._generated_results = window._generated_results.filter(
+          (item) => item.generated.length > 0
+        );
+        renderResults(window._generated_results);
+        showNotification(`✅ Đã xóa ${checked.length} link!`);
+      });
+
+      document.getElementById("bulkCopy").addEventListener("click", () => {
+        const checked = Array.from(
+          document.querySelectorAll(".link-checkbox:checked")
+        );
+        if (checked.length === 0) return;
+        const links = checked
+          .map((cb) => {
+            const linkContainer = cb.closest("[data-link]");
+            return linkContainer
+              ? linkContainer.getAttribute("data-link")
+              : null;
+          })
+          .filter(Boolean);
+        navigator.clipboard.writeText(links.join("\n"));
+        showNotification(`✅ Đã copy ${links.length} link!`);
+      });
+
+      // Filters
+      function applyFilter(filterType) {
+        const items = document.querySelectorAll(".link-item");
+        items.forEach((item) => {
+          const links = item.querySelectorAll("[data-link]");
+          let shouldShow = false;
+          links.forEach((linkEl) => {
+            const link = linkEl.getAttribute("data-link");
+            try {
+              const url = new URL(link);
+              const cid = url.searchParams.get("comment_id");
+              if (filterType === "all") {
+                shouldShow = true;
+              } else if (
+                filterType === "valid" &&
+                cid &&
+                /^\d{17}$/.test(cid)
+              ) {
+                shouldShow = true;
+              } else if (
+                filterType === "invalid" &&
+                cid &&
+                !/^\d{17}$/.test(cid)
+              ) {
+                shouldShow = true;
+              } else if (filterType === "noId" && !cid) {
+                shouldShow = true;
+              }
+            } catch (e) {}
+          });
+          item.style.display = shouldShow ? "" : "none";
+        });
+      }
+
+      document
+        .getElementById("filterAll")
+        .addEventListener("click", () => applyFilter("all"));
+      document
+        .getElementById("filterValid")
+        .addEventListener("click", () => applyFilter("valid"));
+      document
+        .getElementById("filterInvalid")
+        .addEventListener("click", () => applyFilter("invalid"));
+      document
+        .getElementById("filterNoId")
+        .addEventListener("click", () => applyFilter("noId"));
+
+      // Keyboard Shortcuts
+      shortcutsHint.addEventListener("click", () => {
+        const shortcuts = `
+⌨️ PHÍM TẮT:
+• Ctrl+G: Tạo link
+• Ctrl+C: Copy tất cả
+• Ctrl+F: Tìm kiếm
+• Ctrl+H: Mở/Đóng lịch sử
+• Ctrl+D: Xóa trùng
+• Ctrl+V: Validate links
+• Esc: Đóng lịch sử
+        `;
+        alert(shortcuts);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey) {
+          switch (e.key.toLowerCase()) {
+            case "g":
+              e.preventDefault();
+              generateBtn.click();
+              break;
+            case "c":
+              if (!e.shiftKey) {
+                e.preventDefault();
+                copyAllBtn.click();
+              }
+              break;
+            case "f":
+              e.preventDefault();
+              searchInput.focus();
+              break;
+            case "h":
+              e.preventDefault();
+              showHistoryBtn.click();
+              break;
+            case "d":
+              e.preventDefault();
+              removeDuplicatesBtn.click();
+              break;
+            case "v":
+              if (e.shiftKey) {
+                e.preventDefault();
+                validateLinksBtn.click();
+              }
+              break;
+          }
+        }
+        if (e.key === "Escape") {
+          historyPanel.classList.remove("open");
+          templatePanel.classList.remove("open");
+          qrCodeModal.classList.remove("show");
+        }
+      });
+
+      // QR Code Generation
+      function generateQRCode(text) {
+        // Sử dụng API QR code online
+        const size = 300;
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(
+          text
+        )}`;
+        qrCodeImg.innerHTML = `<img src="${qrUrl}" alt="QR Code" style="max-width: 100%; height: auto;" />`;
+        qrCodeModal.classList.add("show");
+      }
+
+      generateQRBtn.addEventListener("click", () => {
+        if (!window._generated_results) {
+          showNotification("❌ Không có link để tạo QR code.", "error");
+          return;
+        }
+        const allLinks = window._generated_results.flatMap((r) => r.generated);
+        if (allLinks.length === 0) {
+          showNotification("❌ Không có link để tạo QR code.", "error");
+          return;
+        }
+        // Tạo QR code cho link đầu tiên hoặc tất cả links (mỗi dòng 1 link)
+        const text = allLinks.join("\n");
+        generateQRCode(text);
+      });
+
+      closeQRCodeBtn.addEventListener("click", () => {
+        qrCodeModal.classList.remove("show");
+      });
+
+      qrCodeModal.addEventListener("click", (e) => {
+        if (e.target === qrCodeModal) {
+          qrCodeModal.classList.remove("show");
+        }
+      });
+
+      // Template System
+      function saveTemplate() {
+        const name = prompt("Nhập tên template:");
+        if (!name || !name.trim()) return;
+
+        const template = {
+          name: name.trim(),
+          timestamp: new Date().toISOString(),
+          settings: {
+            count: countEl.value,
+            length: lenEl.value,
+            mode: modeEl.value,
+            commentIdMode: commentIdModeEl.value,
+          },
+          links: linksEl.value,
+          commentLinks: commentLinksEl.value,
+        };
+
+        const templates = JSON.parse(
+          localStorage.getItem("fbLinkGenTemplates") || "[]"
+        );
+        templates.unshift(template);
+        if (templates.length > 20) templates.pop();
+        localStorage.setItem("fbLinkGenTemplates", JSON.stringify(templates));
+        renderTemplates();
+        showNotification(`✅ Đã lưu template "${name}"!`);
+      }
+
+      function renderTemplates() {
+        const templates = JSON.parse(
+          localStorage.getItem("fbLinkGenTemplates") || "[]"
+        );
+        templateList.innerHTML = "";
+        if (templates.length === 0) {
+          templateList.innerHTML =
+            '<div style="text-align: center; color: var(--muted); padding: 20px;">Chưa có template</div>';
+          return;
+        }
+        templates.forEach((template, index) => {
+          const div = document.createElement("div");
+          div.className = "template-item";
+          const date = new Date(template.timestamp);
+          div.innerHTML = `
+            <div>
+              <div style="font-weight: 600; margin-bottom: 4px;">${
+                template.name
+              }</div>
+              <div style="font-size: 11px; color: var(--muted);">${date.toLocaleString(
+                "vi-VN"
+              )}</div>
+            </div>
+            <button class="delete-link-btn" style="padding: 4px 8px; font-size: 11px;" data-index="${index}">Xóa</button>
+          `;
+          div.onclick = (e) => {
+            if (e.target.tagName === "BUTTON") {
+              e.stopPropagation();
+              if (confirm("Xóa template này?")) {
+                templates.splice(index, 1);
+                localStorage.setItem(
+                  "fbLinkGenTemplates",
+                  JSON.stringify(templates)
+                );
+                renderTemplates();
+                showNotification("✅ Đã xóa template!");
+              }
+              return;
+            }
+            // Load template
+            countEl.value = template.settings.count;
+            lenEl.value = template.settings.length;
+            modeEl.value = template.settings.mode;
+            commentIdModeEl.value = template.settings.commentIdMode;
+            linksEl.value = template.links;
+            commentLinksEl.value = template.commentLinks;
+            templatePanel.classList.remove("open");
+            showNotification(`✅ Đã tải template "${template.name}"!`);
+          };
+          templateList.appendChild(div);
+        });
+      }
+
+      saveTemplateBtn.addEventListener("click", saveTemplate);
+
+      // Thêm nút mở template panel vào button group (nếu chưa có)
+      const existingTemplateBtn = document.querySelector(
+        '.button-group button[onclick*="template"]'
+      );
+      if (!existingTemplateBtn) {
+        const showTemplateBtn = document.createElement("button");
+        showTemplateBtn.textContent = "💾 Templates";
+        showTemplateBtn.style.background = "#14b8a6";
+        showTemplateBtn.style.color = "#fff";
+        showTemplateBtn.addEventListener("click", () => {
+          renderTemplates();
+          templatePanel.classList.toggle("open");
+        });
+        const historyBtn = document.getElementById("showHistory");
+        if (historyBtn && historyBtn.parentNode) {
+          historyBtn.parentNode.insertBefore(showTemplateBtn, historyBtn);
+        }
+      }
+
+      closeTemplateBtn.addEventListener("click", () => {
+        templatePanel.classList.remove("open");
+      });
+
+      clearTemplatesBtn.addEventListener("click", () => {
+        if (confirm("Xóa tất cả templates?")) {
+          localStorage.removeItem("fbLinkGenTemplates");
+          renderTemplates();
+          showNotification("✅ Đã xóa tất cả templates!");
+        }
+      });
+
+      // Theme Toggle
+      let isDarkMode = true;
+      const lightTheme = {
+        bg: "#f8fafc",
+        card: "#ffffff",
+        accent: "#06b6d4",
+        muted: "#64748b",
+        glass: "rgba(0, 0, 0, 0.03)",
+        text: "#1e293b",
+      };
+
+      themeToggle.addEventListener("click", () => {
+        isDarkMode = !isDarkMode;
+        if (isDarkMode) {
+          document.documentElement.style.setProperty("--bg", "#0f1724");
+          document.documentElement.style.setProperty("--card", "#0b1220");
+          document.documentElement.style.setProperty("--muted", "#94a3b8");
+          document.documentElement.style.setProperty(
+            "--glass",
+            "rgba(255, 255, 255, 0.03)"
+          );
+          document.body.style.background =
+            "linear-gradient(180deg, #071428 0%, #041026 100%)";
+          document.body.style.color = "#e6eef6";
+          themeToggle.textContent = "🌓";
+        } else {
+          document.documentElement.style.setProperty("--bg", lightTheme.bg);
+          document.documentElement.style.setProperty("--card", lightTheme.card);
+          document.documentElement.style.setProperty(
+            "--muted",
+            lightTheme.muted
+          );
+          document.documentElement.style.setProperty(
+            "--glass",
+            lightTheme.glass
+          );
+          document.body.style.background = "#f8fafc";
+          document.body.style.color = lightTheme.text;
+          themeToggle.textContent = "🌙";
+        }
+        localStorage.setItem("fbLinkGenTheme", isDarkMode ? "dark" : "light");
+      });
+
+      // Load saved theme
+      const savedTheme = localStorage.getItem("fbLinkGenTheme");
+      if (savedTheme === "light") {
+        themeToggle.click();
+      }
+
+      // Batch Processing
+      startBatchBtn.addEventListener("click", () => {
+        if (!window._generated_results) {
+          showNotification("❌ Không có link để xử lý.", "error");
+          return;
+        }
+
+        const allLinks = window._generated_results.flatMap((r) => r.generated);
+        const batchSize = parseInt(batchSizeInput.value) || 10;
+        const delay = parseInt(batchDelayInput.value) || 1000;
+        let currentIndex = 0;
+
+        batchProcessing = true;
+        startBatchBtn.style.display = "none";
+        stopBatchBtn.style.display = "inline-block";
+
+        function processBatch() {
+          if (!batchProcessing || currentIndex >= allLinks.length) {
+            batchProcessing = false;
+            startBatchBtn.style.display = "inline-block";
+            stopBatchBtn.style.display = "none";
+            showNotification("✅ Đã xử lý xong tất cả links!");
+            return;
+          }
+
+          const batch = allLinks.slice(currentIndex, currentIndex + batchSize);
+          batch.forEach((link, idx) => {
+            setTimeout(() => {
+              const checkUrl = `https://qq88.traffic90.com/user/nhiem-vu/lay-nhiem-vu-rai-link/690d7aa5a68ea2a9f3865cdc?link=${encodeURIComponent(
+                link
+              )}`;
+              window.open(checkUrl, "_blank");
+            }, idx * 200); // Small delay between links in same batch
+          });
+
+          currentIndex += batchSize;
+          showNotification(
+            `⏳ Đang xử lý batch ${Math.floor(
+              currentIndex / batchSize
+            )}/${Math.ceil(allLinks.length / batchSize)}...`
+          );
+
+          batchTimeout = setTimeout(processBatch, delay);
+        }
+
+        processBatch();
+      });
+
+      stopBatchBtn.addEventListener("click", () => {
+        batchProcessing = false;
+        if (batchTimeout) {
+          clearTimeout(batchTimeout);
+          batchTimeout = null;
+        }
+        startBatchBtn.style.display = "inline-block";
+        stopBatchBtn.style.display = "none";
+        showNotification("⏸️ Đã dừng batch processing!");
+      });
+
+      // Backup & Restore
+      backupDataBtn.addEventListener("click", () => {
+        const data = {
+          timestamp: new Date().toISOString(),
+          settings: {
+            count: countEl.value,
+            length: lenEl.value,
+            mode: modeEl.value,
+            commentIdMode: commentIdModeEl.value,
+          },
+          links: linksEl.value,
+          commentLinks: commentLinksEl.value,
+          results: window._generated_results,
+          history: JSON.parse(localStorage.getItem("fbLinkGenHistory") || "[]"),
+          templates: JSON.parse(
+            localStorage.getItem("fbLinkGenTemplates") || "[]"
+          ),
+          theme: localStorage.getItem("fbLinkGenTheme"),
+        };
+
+        const blob = new Blob([JSON.stringify(data, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `fb-link-gen-backup-${
+          new Date().toISOString().split("T")[0]
+        }.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showNotification("✅ Đã backup dữ liệu!");
+      });
+
+      restoreDataBtn.addEventListener("click", () => {
+        restoreFileInput.click();
+      });
+
+      restoreFileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          try {
+            const data = JSON.parse(event.target.result);
+
+            if (
+              confirm(
+                "Bạn có chắc muốn restore dữ liệu? Dữ liệu hiện tại sẽ bị ghi đè."
+              )
+            ) {
+              if (data.settings) {
+                countEl.value = data.settings.count || countEl.value;
+                lenEl.value = data.settings.length || lenEl.value;
+                modeEl.value = data.settings.mode || modeEl.value;
+                commentIdModeEl.value =
+                  data.settings.commentIdMode || commentIdModeEl.value;
+              }
+
+              if (data.links) linksEl.value = data.links;
+              if (data.commentLinks) commentLinksEl.value = data.commentLinks;
+              if (data.results) {
+                window._generated_results = data.results;
+                renderResults(data.results);
+              }
+              if (data.history)
+                localStorage.setItem(
+                  "fbLinkGenHistory",
+                  JSON.stringify(data.history)
+                );
+              if (data.templates)
+                localStorage.setItem(
+                  "fbLinkGenTemplates",
+                  JSON.stringify(data.templates)
+                );
+              if (data.theme) {
+                localStorage.setItem("fbLinkGenTheme", data.theme);
+                if (data.theme === "light" && isDarkMode) {
+                  themeToggle.click();
+                }
+              }
+
+              showNotification("✅ Đã restore dữ liệu!");
+              renderHistory();
+              renderTemplates();
+            }
+          } catch (error) {
+            showNotification("❌ File backup không hợp lệ!", "error");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      // Link Preview
+      function showLinkPreview(link) {
+        try {
+          const url = new URL(link);
+          const preview = {
+            hostname: url.hostname,
+            pathname: url.pathname,
+            searchParams: {},
+          };
+          url.searchParams.forEach((value, key) => {
+            preview.searchParams[key] = value;
+          });
+
+          previewContent.innerHTML = `
+            <div><strong>Host:</strong> ${preview.hostname}</div>
+            <div><strong>Path:</strong> ${preview.pathname}</div>
+            <div><strong>Params:</strong> ${JSON.stringify(
+              preview.searchParams,
+              null,
+              2
+            )}</div>
+            <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.1);">
+              <strong>Full URL:</strong><br/>
+              <code style="font-size: 10px;">${link}</code>
+            </div>
+          `;
+          linkPreview.classList.add("show");
+        } catch (e) {
+          previewContent.textContent = "Không thể parse link";
+          linkPreview.classList.add("show");
+        }
+      }
+
+      closePreviewBtn.addEventListener("click", () => {
+        linkPreview.classList.remove("show");
+      });
+
+      // Command Palette
+      const commands = [
+        {
+          title: "Tạo link",
+          desc: "Tạo link mới",
+          action: () => generateBtn.click(),
+          shortcut: "Ctrl+G",
+        },
+        {
+          title: "Copy tất cả",
+          desc: "Copy tất cả links",
+          action: () => copyAllBtn.click(),
+          shortcut: "Ctrl+C",
+        },
+        {
+          title: "Xóa trùng",
+          desc: "Xóa link trùng lặp",
+          action: () => removeDuplicatesBtn.click(),
+          shortcut: "Ctrl+D",
+        },
+        {
+          title: "Validate links",
+          desc: "Kiểm tra tính hợp lệ của links",
+          action: () => validateLinksBtn.click(),
+          shortcut: "Ctrl+Shift+V",
+        },
+        {
+          title: "Random Comment_ID",
+          desc: "Random lại Comment_ID",
+          action: () => document.getElementById("randomCID").click(),
+        },
+        {
+          title: "Export CSV",
+          desc: "Xuất file CSV",
+          action: () => downloadCSVBtn.click(),
+        },
+        {
+          title: "Export JSON",
+          desc: "Xuất file JSON",
+          action: () => downloadJSONBtn.click(),
+        },
+        {
+          title: "Export TXT",
+          desc: "Xuất file TXT",
+          action: () => downloadTXTBtn.click(),
+        },
+        {
+          title: "Mở lịch sử",
+          desc: "Xem lịch sử tạo link",
+          action: () => showHistoryBtn.click(),
+          shortcut: "Ctrl+H",
+        },
+        {
+          title: "Mở templates",
+          desc: "Quản lý templates",
+          action: () =>
+            document
+              .querySelector('.button-group button[style*="14b8a6"]')
+              ?.click(),
+        },
+        {
+          title: "Tạo QR Code",
+          desc: "Tạo QR code cho links",
+          action: () => generateQRBtn.click(),
+        },
+        {
+          title: "Backup data",
+          desc: "Sao lưu dữ liệu",
+          action: () => backupDataBtn.click(),
+        },
+        {
+          title: "Chuyển theme",
+          desc: "Chuyển đổi dark/light theme",
+          action: () => themeToggle.click(),
+        },
+        {
+          title: "Xóa tất cả",
+          desc: "Xóa toàn bộ dữ liệu",
+          action: () => clearBtn.click(),
+        },
+        {
+          title: "Tìm kiếm",
+          desc: "Mở ô tìm kiếm",
+          action: () => searchInput.focus(),
+          shortcut: "Ctrl+F",
+        },
+      ];
+
+      function renderCommands(query = "") {
+        const filtered = commands.filter(
+          (cmd) =>
+            cmd.title.toLowerCase().includes(query.toLowerCase()) ||
+            cmd.desc.toLowerCase().includes(query.toLowerCase())
+        );
+
+        commandResults.innerHTML = "";
+        selectedCommandIndex = 0;
+
+        if (filtered.length === 0) {
+          commandResults.innerHTML =
+            '<div class="command-item">Không tìm thấy lệnh</div>';
+          return;
+        }
+
+        filtered.forEach((cmd, index) => {
+          const div = document.createElement("div");
+          div.className = "command-item";
+          if (index === 0) div.classList.add("selected");
+          div.innerHTML = `
+            <div class="title">${cmd.title}</div>
+            <div class="desc">${cmd.desc}</div>
+            ${
+              cmd.shortcut
+                ? `<span class="shortcut">${cmd.shortcut}</span>`
+                : ""
+            }
+          `;
+          div.onclick = () => {
+            commandPalette.classList.remove("show");
+            cmd.action();
+          };
+          commandResults.appendChild(div);
+        });
+      }
+
+      openCommandPaletteBtn.addEventListener("click", () => {
+        commandPalette.classList.add("show");
+        commandInput.focus();
+        renderCommands();
+      });
+
+      commandInput.addEventListener("input", (e) => {
+        renderCommands(e.target.value);
+      });
+
+      commandInput.addEventListener("keydown", (e) => {
+        const items = commandResults.querySelectorAll(".command-item");
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          selectedCommandIndex = Math.min(
+            selectedCommandIndex + 1,
+            items.length - 1
+          );
+          items.forEach((item, idx) => {
+            item.classList.toggle("selected", idx === selectedCommandIndex);
+          });
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          selectedCommandIndex = Math.max(selectedCommandIndex - 1, 0);
+          items.forEach((item, idx) => {
+            item.classList.toggle("selected", idx === selectedCommandIndex);
+          });
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          const selected = items[selectedCommandIndex];
+          if (selected) selected.click();
+        } else if (e.key === "Escape") {
+          commandPalette.classList.remove("show");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "k") {
+          e.preventDefault();
+          openCommandPaletteBtn.click();
+        }
+      });
+
+      // Advanced Filter
+      toggleAdvancedFilterBtn.addEventListener("click", () => {
+        advancedFilterPanel.classList.toggle("show");
+      });
+
+      document
+        .getElementById("applyAdvancedFilter")
+        .addEventListener("click", () => {
+          const commentIdFilter =
+            document.getElementById("filterCommentId").value;
+          const domainFilter = document.getElementById("filterDomain").value;
+          const tokenMin =
+            parseInt(document.getElementById("filterTokenMin").value) || 0;
+          const tokenMax =
+            parseInt(document.getElementById("filterTokenMax").value) ||
+            Infinity;
+
+          const items = document.querySelectorAll(".link-item");
+          let visibleCount = 0;
+
+          items.forEach((item) => {
+            const links = item.querySelectorAll("[data-link]");
+            let shouldShow = false;
+
+            links.forEach((linkEl) => {
+              const link = linkEl.getAttribute("data-link");
+              try {
+                const url = new URL(link);
+                let matches = true;
+
+                if (commentIdFilter) {
+                  const cid = url.searchParams.get("comment_id") || "";
+                  matches =
+                    matches &&
+                    (cid.includes(commentIdFilter) ||
+                      new RegExp(commentIdFilter).test(cid));
+                }
+
+                if (domainFilter) {
+                  matches = matches && url.hostname.includes(domainFilter);
+                }
+
+                if (tokenMin > 0 || tokenMax < Infinity) {
+                  const pathParts = url.pathname.split("_");
+                  if (pathParts.length > 1) {
+                    const token = pathParts[pathParts.length - 1];
+                    const tokenLength = token.length;
+                    matches =
+                      matches &&
+                      tokenLength >= tokenMin &&
+                      tokenLength <= tokenMax;
+                  }
+                }
+
+                if (matches) shouldShow = true;
+              } catch (e) {}
+            });
+
+            item.style.display = shouldShow ? "" : "none";
+            if (shouldShow) visibleCount++;
+          });
+
+          showNotification(`✅ Đã lọc: ${visibleCount}/${items.length} links`);
+        });
+
+      document
+        .getElementById("clearAdvancedFilter")
+        .addEventListener("click", () => {
+          document.getElementById("filterCommentId").value = "";
+          document.getElementById("filterDomain").value = "";
+          document.getElementById("filterTokenMin").value = "";
+          document.getElementById("filterTokenMax").value = "";
+          document.querySelectorAll(".link-item").forEach((item) => {
+            item.style.display = "";
+          });
+          showNotification("✅ Đã xóa bộ lọc");
+        });
+
+      // Performance Monitor
+      let perfStartTime = performance.now();
+      let perfFrameCount = 0;
+
+      function updatePerformanceMonitor() {
+        if (!performanceMonitor.classList.contains("show")) return;
+
+        const now = performance.now();
+        const fps = Math.round(1000 / (now - perfStartTime));
+        perfStartTime = now;
+
+        const memory = performance.memory
+          ? {
+              used: Math.round(performance.memory.usedJSHeapSize / 1048576),
+              total: Math.round(performance.memory.totalJSHeapSize / 1048576),
+            }
+          : null;
+
+        perfStats.innerHTML = `
+          FPS: ${fps}<br/>
+          ${memory ? `Memory: ${memory.used}MB / ${memory.total}MB` : ""}
+        `;
+
+        requestAnimationFrame(updatePerformanceMonitor);
+      }
+
+      togglePerformanceMonitorBtn.addEventListener("click", () => {
+        performanceMonitor.classList.toggle("show");
+        if (performanceMonitor.classList.contains("show")) {
+          updatePerformanceMonitor();
+        }
+      });
+
+      // Auto-save
+      function autoSave() {
+        if (window._generated_results) {
+          saveToHistory(window._generated_results);
+          autoSaveIndicator.classList.add("show");
+          setTimeout(() => {
+            autoSaveIndicator.classList.remove("show");
+          }, 2000);
+        }
+      }
+
+      // Auto-save mỗi 30 giây
+      setInterval(autoSave, 30000);
+
+      // Thêm auto-save khi có thay đổi
+      [
+        linksEl,
+        commentLinksEl,
+        countEl,
+        lenEl,
+        modeEl,
+        commentIdModeEl,
+      ].forEach((el) => {
+        el.addEventListener("change", () => {
+          if (autoSaveTimer) clearTimeout(autoSaveTimer);
+          autoSaveTimer = setTimeout(autoSave, 2000);
+        });
+      });
+
+      // Nút reset session
+      document.getElementById("resetSession").addEventListener("click", () => {
+        if (confirm("🔄 Reset session counter?\n\nBạn có chắc chắn muốn reset số lượng link đã check trong session này?")) {
+          localStorage.setItem('traffic90_session_count', "0");
+          localStorage.setItem('traffic90_session_start', Date.now().toString());
+          showNotification("✅ Đã reset session counter!", "success");
+        }
+      });
+
+      // Nút reset daily limit
+      document.getElementById("resetDaily").addEventListener("click", () => {
+        if (confirm("📅 Reset daily limit?\n\nBạn có chắc chắn muốn reset số lượng link đã check hôm nay?")) {
+          localStorage.setItem('traffic90_daily_count', "0");
+          localStorage.setItem('traffic90_daily_start', Date.now().toString());
+          showNotification("✅ Đã reset daily limit!", "success");
+        }
+      });
+
+      // Nút mở tất cả link trên qq88.traffic90.com
+      document.getElementById("openTraffic90").addEventListener("click", async () => {
+        if (!window._generated_results) {
+          showNotification("❌ Không có link để check.", "error");
+          return;
+        }
+
+        const allLinks = window._generated_results.flatMap((r) => r.generated);
+        if (allLinks.length === 0) {
+          showNotification("❌ Không có link để check.", "error");
+          return;
+        }
+
+        // Lấy cấu hình từ input
+        const safeMode = document.getElementById("safeMode")?.checked || false;
+        const maxLinks = parseInt(document.getElementById("maxLinksPerCheck")?.value || "5") || 5;
+        let baseDelay = parseInt(document.getElementById("tabDelay")?.value || "12") || 12;
+        const useRandomDelay = document.getElementById("randomDelay")?.checked !== false;
+        const checkOneByOne = document.getElementById("checkOneByOne")?.checked || false;
+        const exportForManual = document.getElementById("exportForManual")?.checked || false;
+        const batchPause = parseInt(document.getElementById("batchPause")?.value || "2") || 2;
+        const maxLinksPerSession = parseInt(document.getElementById("maxLinksPerSession")?.value || "20") || 20;
+        const warmupDelay = parseInt(document.getElementById("warmupDelay")?.value || "10") || 10;
+        const autoCloseTabs = document.getElementById("autoCloseTabs")?.checked || false;
+        const autoCloseDelay = parseInt(document.getElementById("autoCloseDelay")?.value || "30") || 30;
+        const maxLinksPerDay = parseInt(document.getElementById("maxLinksPerDay")?.value || "50") || 50;
+        const batchJitter = parseInt(document.getElementById("batchJitter")?.value || "2") || 2;
+        const humanLike = document.getElementById("humanLike")?.checked !== false;
+        
+        // Safe Mode: tăng delay lên 15-30 giây
+        if (safeMode) {
+          baseDelay = Math.max(15, baseDelay);
+        }
+        
+        // Kiểm tra giới hạn session
+        const sessionKey = 'traffic90_session_count';
+        const sessionStartKey = 'traffic90_session_start';
+        const dailyKey = 'traffic90_daily_count';
+        const dailyStartKey = 'traffic90_daily_start';
+        const now = Date.now();
+        const sessionStart = parseInt(localStorage.getItem(sessionStartKey) || "0");
+        const dailyStart = parseInt(localStorage.getItem(dailyStartKey) || "0");
+        const oneHour = 60 * 60 * 1000;
+        const oneDay = 24 * 60 * 60 * 1000;
+        
+        // Reset session sau 1 giờ
+        if (now - sessionStart > oneHour) {
+          localStorage.setItem(sessionKey, "0");
+          localStorage.setItem(sessionStartKey, now.toString());
+        }
+        
+        // Reset daily limit sau 24 giờ
+        if (now - dailyStart > oneDay) {
+          localStorage.setItem(dailyKey, "0");
+          localStorage.setItem(dailyStartKey, now.toString());
+        }
+        
+        let sessionCount = parseInt(localStorage.getItem(sessionKey) || "0");
+        let dailyCount = parseInt(localStorage.getItem(dailyKey) || "0");
+        
+        // Kiểm tra giới hạn hàng ngày
+        if (dailyCount >= maxLinksPerDay) {
+          showNotification(`❌ Đã đạt giới hạn ${maxLinksPerDay} link/ngày!\n⏰ Vui lòng đợi đến ngày mai.`, "error");
+          return;
+        }
+        
+        // Giới hạn số lượng link
+        const linksToOpen = allLinks.slice(0, maxLinks);
+        const totalLinks = allLinks.length;
+        
+        // Export để check thủ công
+        if (exportForManual) {
+          const exportText = linksToOpen.map((link, idx) => {
+            const checkUrl = `https://qq88.traffic90.com/user/nhiem-vu/lay-nhiem-vu-rai-link/690d7aa5a68ea2a9f3865cdc?link=${encodeURIComponent(link)}`;
+            return `${idx + 1}. ${checkUrl}`;
+          }).join('\n\n');
+          
+          navigator.clipboard.writeText(exportText);
+          showNotification(`✅ Đã copy ${linksToOpen.length} link để check thủ công!\n📋 Đã lưu vào clipboard.`, "success");
+          return;
+        }
+        
+        if (sessionCount >= maxLinksPerSession) {
+          showNotification(`❌ Đã đạt giới hạn ${maxLinksPerSession} link/session!\n⏰ Vui lòng đợi 1 giờ hoặc reset session.`, "error");
+          return;
+        }
+        
+        if (totalLinks > maxLinks) {
+          if (
+            !confirm(
+              `⚠️ CẢNH BÁO: Bạn có ${totalLinks} link nhưng giới hạn là ${maxLinks} link/lần.\n\nChỉ mở ${maxLinks} link đầu tiên.\n\nBạn có muốn tiếp tục?`
+            )
+          ) {
+            return;
+          }
+        } else if (linksToOpen.length > 5 && !safeMode) {
+          if (
+            !confirm(
+              `⚠️ CẢNH BÁO: Bạn sẽ mở ${linksToOpen.length} tab!\n\nViệc này có thể bị BAN tài khoản trên qq88.traffic90.com!\n\nKhuyến nghị:\n- Bật Safe Mode\n- Giảm số lượng link (hiện tại: ${maxLinks})\n- Tăng delay (hiện tại: ${baseDelay}s)\n- Hoặc copy link và check thủ công\n\nBạn có chắc chắn muốn tiếp tục?`
+            )
+          ) {
+            return;
+          }
+        }
+
+        // Warm-up delay
+        if (warmupDelay > 0) {
+          showNotification(`⏳ Warm-up delay: ${warmupDelay} giây...`);
+          await new Promise(resolve => setTimeout(resolve, warmupDelay * 1000));
+        }
+        
+        // Hàm tính delay (có thể random, ±50% trong Safe Mode, human-like)
+        const getDelay = (index) => {
+          let delay = baseDelay;
+          
+          if (useRandomDelay) {
+            const variation = safeMode ? baseDelay * 0.5 : baseDelay * 0.3; // ±50% trong Safe Mode
+            const minDelay = Math.max(5, baseDelay - variation);
+            const maxDelay = baseDelay + variation;
+            delay = Math.random() * (maxDelay - minDelay) + minDelay;
+          }
+          
+          // Human-like: thêm delay ngẫu nhiên nhỏ giữa các link
+          if (humanLike && index > 0) {
+            const humanJitter = Math.random() * 3 + 1; // 1-4 giây thêm
+            delay += humanJitter;
+          }
+          
+          return Math.floor(delay * 1000);
+        };
+        
+        // Lưu danh sách tab để đóng tự động
+        const openedTabs = [];
+
+        // Check từng link một với xác nhận
+        if (checkOneByOne) {
+          for (let i = 0; i < linksToOpen.length; i++) {
+            if (sessionCount >= maxLinksPerSession) {
+              showNotification(`❌ Đã đạt giới hạn ${maxLinksPerSession} link/session!`, "error");
+              break;
+            }
+            
+            if (dailyCount >= maxLinksPerDay) {
+              showNotification(`❌ Đã đạt giới hạn ${maxLinksPerDay} link/ngày!`, "error");
+              break;
+            }
+            
+            const link = linksToOpen[i];
+            const checkUrl = `https://qq88.traffic90.com/user/nhiem-vu/lay-nhiem-vu-rai-link/690d7aa5a68ea2a9f3865cdc?link=${encodeURIComponent(link)}`;
+            
+            if (confirm(`⚠️ Link ${i + 1}/${linksToOpen.length}\n\nMở link này?\n\n${link.substring(0, 80)}...`)) {
+              const newTab = window.open(checkUrl, "_blank");
+              if (newTab && autoCloseTabs) {
+                openedTabs.push(newTab);
+                setTimeout(() => {
+                  try {
+                    newTab.close();
+                  } catch (e) {
+                    // Tab có thể đã bị đóng
+                  }
+                }, autoCloseDelay * 1000);
+              }
+              
+              sessionCount++;
+              dailyCount++;
+              localStorage.setItem(sessionKey, sessionCount.toString());
+              localStorage.setItem(dailyKey, dailyCount.toString());
+              
+              // Pause giữa các link (trừ link cuối)
+              if (i < linksToOpen.length - 1) {
+                const delay = getDelay(i);
+                showNotification(`⏳ Đã mở link ${i + 1}/${linksToOpen.length}. Đợi ${Math.round(delay/1000)}s trước link tiếp theo...`);
+                await new Promise(resolve => setTimeout(resolve, delay));
+              }
+            } else {
+              showNotification(`⏸️ Đã dừng ở link ${i + 1}/${linksToOpen.length}`);
+              break;
+            }
+          }
+          showNotification(`✅ Đã check ${Math.min(sessionCount, linksToOpen.length)} link!`);
+          return;
+        }
+
+        // Tính tổng delay và mở từng link
+        let cumulativeDelay = 0;
+        let openedCount = 0;
+        linksToOpen.forEach((link, index) => {
+          if (sessionCount >= maxLinksPerSession || dailyCount >= maxLinksPerDay) return;
+          
+          cumulativeDelay += index === 0 ? 0 : getDelay(index);
+          setTimeout(() => {
+            if (sessionCount < maxLinksPerSession && dailyCount < maxLinksPerDay) {
+              const checkUrl = `https://qq88.traffic90.com/user/nhiem-vu/lay-nhiem-vu-rai-link/690d7aa5a68ea2a9f3865cdc?link=${encodeURIComponent(link)}`;
+              const newTab = window.open(checkUrl, "_blank");
+              
+              if (newTab && autoCloseTabs) {
+                openedTabs.push(newTab);
+                setTimeout(() => {
+                  try {
+                    newTab.close();
+                  } catch (e) {
+                    // Tab có thể đã bị đóng
+                  }
+                }, autoCloseDelay * 1000);
+              }
+              
+              sessionCount++;
+              dailyCount++;
+              openedCount++;
+              localStorage.setItem(sessionKey, sessionCount.toString());
+              localStorage.setItem(dailyKey, dailyCount.toString());
+            }
+          }, cumulativeDelay);
+        });
+
+        const avgDelay = useRandomDelay ? `${baseDelay}±${Math.round(baseDelay * (safeMode ? 0.5 : 0.3))}` : baseDelay;
+        const totalTime = Math.round((cumulativeDelay + getDelay(linksToOpen.length - 1)) / 60000);
+        
+        // Tính batch pause với jitter
+        let finalBatchPause = batchPause;
+        if (batchJitter > 0) {
+          const jitter = Math.random() * batchJitter * 2 - batchJitter; // ±batchJitter
+          finalBatchPause = Math.max(0, batchPause + jitter);
+        }
+        
+        showNotification(
+          `⚠️ Đang mở ${linksToOpen.length} link (delay: ${avgDelay}s${useRandomDelay ? ' (random)' : ''}${safeMode ? ' [Safe Mode]' : ''}${humanLike ? ' [Human-like]' : ''})...\n⏱️ Tổng thời gian: ~${totalTime} phút\n📊 Session: ${sessionCount}/${maxLinksPerSession} link\n📅 Hôm nay: ${dailyCount}/${maxLinksPerDay} link${totalLinks > maxLinks ? `\n📋 (Còn ${totalLinks - maxLinks} link chưa mở)` : ''}`
+        );
+        
+        // Pause sau khi mở xong batch (với jitter)
+        if (finalBatchPause > 0 && linksToOpen.length > 0) {
+          setTimeout(() => {
+            showNotification(`⏸️ Đã hoàn thành batch. Pause ${Math.round(finalBatchPause * 10) / 10} phút trước batch tiếp theo...`);
+          }, cumulativeDelay + getDelay(linksToOpen.length - 1));
+        }
+      });
+    </script>
+  </body>
+</html>
